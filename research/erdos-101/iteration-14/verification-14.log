@@ -1,0 +1,27 @@
+Lean vérifié avec `lake env lean -DwarningAsError=true` depuis le dépôt
+Formal Conjectures à la révision 9097e2f. Les deux fichiers sortent à 0.
+
+SinglePivot.lean
+'Erdos101SinglePivot.find_scaled_vertex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos101SinglePivot.affine_concurrence_parameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+ShadowComplement.lean
+'Erdos101ShadowComplement.complement_gap_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos101ShadowComplement.complement_gap_expands' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Tests exacts avec Node. Les quatre scripts sortent à 0.
+
+single-pivot-14.mjs
+{"marks":42,"carriers":20,"triangles":8,"maxOnLine":4,"modalTriangles":7,"fixedDirections":2,"distinctHomotheties":4,"maxConcurrent":2}
+
+translated-cones-14.mjs
+{"witnessedTargets":9,"distinctProjectiveMarks":29,"validatedDirections":18,"maxOnLine":3}
+
+geometrie/anchored-fibre-14.mjs
+144 distinct marks; 66 four-point lines; maximum 6 pairs on one line.
+30 designated triangles with the exact defect 1001/1000.
+
+modeles/iteration-14.mjs
+Triangle relâché orienté: 3 vraies branches, 3 directions ordonnées, aucun quatrième point de B.
+Gel des directions: deux translations et échelles retrouvent le même vecteur normalisé de t.
+Grille entière: 10 000 marques, 12 directions, 1 200 droites exactes à quatre marques, borne 400 pour un sous-ensemble sans cinq marques alignées.

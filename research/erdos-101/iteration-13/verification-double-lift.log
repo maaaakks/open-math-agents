@@ -1,0 +1,3 @@
+'Erdos101DoubleLift.two_heights_interpolate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos101DoubleLift.common_image_parametrization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos101DoubleLift.parameter_on_affine_line' depends on axioms: [propext, Classical.choice, Quot.sound]

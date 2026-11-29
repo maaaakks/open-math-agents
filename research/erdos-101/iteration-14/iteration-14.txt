@@ -1,0 +1,97 @@
+Erdős 101 — journal de recherche, itération 14
+
+Un seul relèvement est exclu
+
+Une configuration spatiale de densité fixe avec trois rôles finis et
+un rôle à l'infini n'existe pas. Le résultat est uniforme en la
+dimension réelle. La preuve de single-pivot-14.txt assemble l'ombre
+tripartite, le gel d'une direction et l'obstruction additive.
+
+L'assistant modèles a remarqué que les triangles non collinéaires
+produisent trois vraies directions distinctes sur leur droite à l'infini.
+Geler une première direction conserve deux paramètres libres. La
+capacité quatre sur une droite de directions permet de fixer la troisième
+direction pour chaque deuxième direction à coût constant. Les triangles
+restants deviennent les incidences de transformations
+x↦q+s(q)x entre deux jeux dont la capacité par droite est bornée.
+La borne d'incidence sur les transformations affines impose soit trop
+de concurrences, soit une énergie additive incompatible avec cette
+capacité. Le retrait des triangles contredit alors la densité de départ.
+Les deux assistants ont audité indépendamment l'unicité, la densité,
+le changement de carte et la concurrence après projection scalaire.
+
+Le lemme principal est sur papier, avec énoncé quantitatif sur les
+triangles et références aux théorèmes utilisés. Lean vérifie la
+paramétrisation du sommet par l'homothétie et celle de la concurrence.
+Le test exact vérifie les deux choix possibles de la direction
+transversale ainsi que la sélection modale à coût constant.
+
+Conséquence pour les quatre pivots
+
+L'assistant géométrie a étendu le lemme de relèvement aux palettes
+de défauts. Le premier retrait fixe un défaut d'ancrage dominant,
+et le second force des collisions entre hauteurs possibles. Pour
+chaque pivot et chaque rôle d'ancrage, toute palette de taille fixe
+par ancre laisse un nombre cubique de triangles hors palette.
+Le résultat s'applique même lorsque ces valeurs diffèrent d'une
+ancre à l'autre. Les deux sources de densité du lemme exigent un
+contrôle des exceptions dans toute l'ombre. Le modèle presque cubique
+de l'itération 13 contrôlait les seuls triangles désignés, ce qui
+ne remplit pas cette condition.
+
+Les deux auxiliaires retiennent et vérifient aussi les exceptions
+utiles. Le gel de plusieurs ancres en gardant le pivot variable
+conserve un tableau de taille quadratique. Fixer aussi le pivot
+peut laisser une fibre linéaire sans concentration sur une courbe.
+Le test exact de geometrie/anchored-fibre-14.mjs en donne un exemple.
+Dans l'univers des directions spatiales, le dossier modèles établit
+des trisécantes héréditaires et un témoin où trois directions
+colinéaires ne forcent pas une quatrième.
+
+Deux critères auxiliaires
+
+Des courbes de directions propres à chaque sommet se transmettent par
+deux cônes translatés. Il suffit que des sommets en nombre linéaire
+portent chacun un nombre linéaire d'arêtes dont les directions sont
+sur sa propre courbe de degré d. Un résultant des deux cônes et un
+comptage de voisins communs extraient une courbe de degré ≤d² dans
+la projection d'un rôle fini. Le degré devient ≤d(d−1) pour une
+courbe de directions commune. La circulation dans les trisécantes
+ne garantit pas cette hypothèse locale. Le critère appartient au
+modèle spatial, désormais exclu à densité fixe sans cette hypothèse.
+
+Dans le plan à trois rôles globalement ordonnés A<C<D suivant x,
+compléter simultanément les trois côtés d'un triangle en choisissant
+la marque visible du rôle opposé. Si E est l'écart vertical du milieu
+C à la droite AD, E′ pour le triangle complémentaire satisfait
+
+  E′ = −[(1−t)(x_D−x_A′)/(x_D−x_C)
+           +t(x_D′−x_A)/(x_C−x_A)]E,
+  avec t=(x_C′−x_A′)/(x_D′−x_A′)∈(0,1).
+
+Les deux coefficients de la moyenne sont strictement supérieurs
+à 1. Les compléments successifs d'un triangle non collinéaire
+alternent donc son signe et augmentent strictement |E|. Il n'y a
+pas de cycle de compléments non collinéaires pour un ordre fixé.
+Cette identité et l'inégalité sont vérifiées en Lean. Les incidences
+connues ne forcent pas l'existence de tels cycles.
+
+Méthode validée sur cette itération
+
+Le test presque cubique de l'itération 13 a interdit une borne avec
+gain de puissance sur le seul compte des défauts. On a conservé le
+seuil de densité fixe en utilisant un résultat de retrait de triangles.
+Au lieu de figer tous les sommets, on a figé l'identifiant géométrique
+qui intervient dans exactement une des paires, puis réduit à deux le
+nombre de possibilités dans une autre fibre. Les deux audits ont
+vérifié que les deux variables restantes décrivent des incidences
+distinctes et qu'une projection générique ne fabrique pas le cas
+extrémal. Le test rationnel et les identités Lean contrôlent ce pont
+local, tandis que les implications asymptotiques sont données sur
+papier.
+
+État de l'objectif
+
+Le relèvement simple est tranché. H1 et Erdős 101 restent ouverts.
+Le point restant est d'extraire une courbe dans le cas irréductiblement
+variable des défauts pour les quatre pivots. Aucune PR soumise.

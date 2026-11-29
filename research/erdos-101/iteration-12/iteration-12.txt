@@ -1,0 +1,128 @@
+Erdős 101 — journal de recherche, itération 12
+
+Relèvement à densité fixe sans listes
+
+Le dossier direct-lift-12.txt établit une autre
+réduction pour les quatre rôles A,C,D,B et B pris
+comme pivot. Pour chaque paire de marques finies
+sur une vraie porteuse, noter le rapport signé
+des deux vecteurs issus du pivot. Chaque triangle
+de l’ombre est équilibré si le produit cyclique
+des rapports vaut un. Pour un triangle non
+colinéaire, c’est exactement la collinéarité de
+ses trois pivots par Ménélaüs. Les trois côtés
+ont chacun une vraie quatrième marque.
+
+À partir de δn² vraies porteuses, ou bien
+l’ombre contient Ω_δ(n³) triangles déséquilibrés,
+ou bien une fraction fixe des vraies porteuses
+se relève avec quatre marques dans P³ et B à
+l’infini. La seconde alternative suit de deux
+applications du retrait des triangles. La
+première fournit une ancre qui fixe les
+hauteurs des deux autres rôles. La seconde
+force des collisions entre les hauteurs
+candidates du dernier rôle, ce qui permet
+de garder sa hauteur modale et une densité
+fixe de vraies porteuses. Cette preuve ne
+demande aucune sélection préalable de listes.
+
+Les hauteurs sont non nulles sur les rôles
+finis. La projection centrale du relèvement
+restitue les marques originales et conserve
+l’interdit de cinq. Pour une palette de taille
+bornée de birapports, ou un nombre assez faible
+de rapports propres à chaque marque finie,
+l’obstruction affine de l’itération 7 exclut
+le cas relevé. Le cas des triangles déséquilibrés
+reste à traiter, avec ou sans cette palette.
+
+Le déterminant de Ménélaüs et l’égalité des
+hauteurs candidates sont vérifiés en Lean.
+Le test exact contrôle deux configurations
+planes, sans cinq alignés, et deux comptages
+de collisions dans des graphes finis de rapports.
+
+https://arxiv.org/abs/1006.1300
+
+Quatre marques dans le plan des directions
+
+L’assistant modèles exploite les trois familles
+finies sans hypothèse de surface. Dans un
+relèvement dense, Ω_δ(n³) paires de branches
+parallèles partagent, dans chacun des trois rôles,
+Ω_δ(n) voisins. Leurs trois directions de corde
+appartiennent à un même ensemble de O_δ(n)
+centres de sécantes riches de B, et s’alignent
+avec la direction commune de la paire.
+
+Les égalités entre deux directions de corde
+signifient alors l’égalité de deux vecteurs
+de différence, car toutes les différences sont
+égales modulo la direction commune et non
+nulles dans ce quotient. L’énergie additive de
+l’itération 7 écarte ces égalités. Après avoir
+écarté les droites portant trop de centres
+de sécantes, le comptage donne Ω_δ(n²) droites
+distinctes, avec quatre marques distinctes et
+une capacité bornée sur chacune de ces droites.
+L’interdit de cinq ne se transmet pas au jeu
+entier, donc on ne peut pas réappliquer Erdős
+101 directement à ce quotient.
+
+Deux conditions supplémentaires ont été établies.
+Si deux familles finies se projettent injectivement
+en position convexe dans une même vue parallèle,
+la densité conduit à deux cylindres à axes
+parallèles via le théorème 15 de Solymosi. Ce
+modèle est exclu par l’itération 10. Par ailleurs,
+si deux familles disjointes ont les mêmes
+mesures complètes, de masses fixes et positives,
+dans un nombre linéaire de projections parallèles,
+leurs moments coïncident jusqu’à un degré
+linéaire. Un polynôme séparateur construit par
+blocs force alors une concentration sur une
+surface de degré borné. L’égalité ne découle
+pas des seuls appariements partiels. Le test
+du cube conserve trois quarts des appariements
+tout en perdant l’égalité dès le premier moment.
+
+https://arxiv.org/pdf/2206.00889
+
+Coupes saturées et chemins alternés
+
+L’assistant géométrie renforce l’obstruction de
+l’itération 11. En scindant le rôle caché en
+deux moitiés, on obtient deux ombres saturées
+disjointes aux normes de coupe proches, et
+ceci simultanément dans les trois paires de
+rôles visibles. Au seuil fixe, le retrait
+des triangles et la stabilité du comptage
+en norme de coupe donnent un nombre cubique
+de triangles de signes mixtes. Aucun de ces
+triangles mixtes ne certifie un vrai quadruple.
+Une preuve qui travaille en norme de coupe
+doit donc conserver les identifiants des
+vraies porteuses ou une contrainte supplémentaire.
+
+Sur un chemin alterné entre deux pivots,
+quatre coïncidences consécutives du quatrième
+rôle forcent cinq marques D alignées quand
+les deux rapports affines sont complémentaires.
+Des chemins réels arbitrairement longs
+subsistent hors de cette complémentarité.
+Le test exact contrôle un cas asymétrique de
+29 marques sans cinq et le cas aligné au
+rapport complémentaire.
+
+Statut
+
+Le relèvement direct remplace le problème de
+sélection des listes dans le régime où les
+triangles déséquilibrés sont rares. Au-delà,
+le motif de Ménélaüs non aligné et le
+quotient spatial à capacité bornée fournissent
+deux cibles précises, toujours ouvertes.
+Les calculs ciblés passent Lean et les
+théorèmes globaux sont sur papier. Aucune
+PR n’a été soumise sur Erdős 101.

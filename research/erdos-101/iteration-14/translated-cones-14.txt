@@ -1,0 +1,103 @@
+Erdős 101 — courbes de directions propres à chaque sommet
+
+Critère de transfert vers une courbe résiduelle
+
+On travaille dans la carte affine w=1 d'un relèvement réel dans P³.
+On note les coordonnées homogènes (X,w), où X=(X_1,X_2,X_3).
+Le rôle B est à l'infini w=0 et la projection planaire originale
+est [X:w] ↦ [X]. C'est la projection du relèvement de l'itération 12,
+dont le centre n'appartient pas à w=0. En particulier le plan de B
+s'identifie projectivement au plan original et B est sans cinq alignés.
+
+Soient Q et C deux rôles finis distincts, de tailles au plus n.
+Chaque arête (q,c) considérée provient d'une vraie porteuse et porte
+la direction b=[c−q] dans B. Les points projetés du rôle C sont distincts.
+On suppose que pour chaque q, les directions de ses arêtes sélectionnées
+s'annulent sur un polynôme homogène non nul F_q de degré au plus d.
+Le polynôme peut dépendre arbitrairement de q. La même preuve fonctionne
+pour un graphe de directions avec ces hypothèses, sans quatrième rôle.
+
+Si m est le plus grand nombre de points projetés de C sur une courbe
+de degré au plus d², le nombre M d'arêtes vérifie, pour d≥2,
+
+    M ≤ (4d+1)n + n√(mn).
+
+Ainsi, si M≥δn² et n≥2(4d+1)/δ, une courbe de degré au plus d²
+contient au moins δ²n/4 points projetés de C. En particulier une quantité
+linéaire de sommets q, chacun portant une quantité linéaire de directions
+sur sa propre courbe de degré borné, suffit pour H1 si C est résiduel.
+La concentration n'a pas besoin d'être sur une courbe commune à B.
+Si tous les F_q sont les mêmes, le degré se réduit à d(d−1).
+
+Élimination pour deux sommets
+
+Retirer les arêtes dont la direction est sur un facteur linéaire complexe
+de F_q. Une droite complexe dans P²_C rencontre P²_R en au plus une
+droite réelle, ce qui coûte au plus 4d directions par q. Chacune correspond
+à au plus une arête de q vers le rôle C, par unicité de la vraie porteuse.
+Les facteurs non linéaires restants sont stables sous conjugaison à un
+scalaire près; prendre le produit avec coefficients réels. On continue
+à noter F_q ce produit de degré d_q≤d. S'il est constant, q n'a aucune
+arête restante.
+
+Pour deux sommets distincts q,r ayant un voisin commun p, le représentant
+homogène (X,w) de p annule les deux polynômes
+
+    P_q(X,w)=F_q(X−q w),   P_r(X,w)=F_r(X−r w),
+
+et w≠0. Ils sont premiers entre eux dans C[X,w]. En effet, la substitution
+est un automorphisme linéaire préservant l'irréductibilité. Si G(X−q w)
+et H(X−r w) étaient associés, poser w=0 rendrait G et H associés.
+On serait ramené à G(X)=G(X+(q−r)w). Après un changement linéaire
+envoyant q−r sur le troisième axe, G ne dépendrait que de deux variables.
+Un polynôme homogène non constant en deux variables se scinde en facteurs
+linéaires sur C, interdit ici.
+
+Si l'un des polynômes est indépendant de w, il donne directement une
+équation non nulle pour la projection. Son degré est au plus d≤d(d−1).
+Sinon, leur résultant en w est non nul, par le lemme de Gauss et l'absence
+de facteur commun. Les projections [X] des voisins communs l'annulent.
+Si les degrés en w sont m_q,m_r et les degrés totaux d_q,d_r, ce résultant
+est homogène de degré d_q m_r+d_r m_q−m_q m_r≤d_q d_r. En effet la
+substitution X↦tX revient à multiplier P_i par t^{d_i} et à remplacer
+w par w/t. La dépendance en t du résultant est donc la puissance indiquée.
+
+On gagne un degré dans l'un des deux facteurs grâce à w≠0. Si F_q et F_r
+ont un facteur commun, on ne peut pas en général soustraire P_q et P_r.
+On peut toutefois compter séparément les paires de facteurs (G,H).
+Si G et H sont associés, normaliser G=H et remplacer la paire par
+
+    G(X−q w),   (G(X−q w)−G(X−r w))/w.
+
+Ces polynômes sont premiers entre eux, le second est de degré deg G−1,
+et tous les voisins considérés l'annulent. Si G et H sont différents,
+leur produit de degrés est la borne générale. Le produit des résultants
+non nuls sur les paires (G,H), sans répétitions de facteurs dans F_q et F_r,
+donne donc une équation de degré au plus d_q d_r et apporte un gain de
+deg G pour chaque facteur commun. En particulier la borne d(d−1) vaut
+si F_q=F_r après réduction ou si leurs facteurs communs ont degré total
+au moins d_q d_r−d(d−1). Pour des F_q arbitraires, utiliser d² dans
+la définition de m et dans la conclusion. Pour d=2 deux cônes issus de
+coniques différentes peuvent seulement donner la borne générale 4.
+
+Comptage
+
+Appeler M' le nombre d'arêtes conservées. Si t_c est le nombre de leurs
+voisins en Q, le comptage des paires donne
+
+    ∑_c t_c² = M' + 2∑_c binom(t_c,2) ≤ M' + m n(n−1).
+
+Par Cauchy–Schwarz, (M')²≤ n M' + m n²(n−1), donc
+M'≤n+n√(mn). Ajouter les arêtes écartées donne la borne annoncée avec
+m au degré d² dans la forme générale et au degré d(d−1) si la courbe
+est commune. Un résultat inconditionnel sur H1 demande encore de forcer
+assez de telles arêtes structurées. L'itération 14 fournit des trisécantes
+dans B, mais elle ne place pas les trois directions dans chaque étoile de Q.
+
+Vérification reproductible
+
+Le test translated-cones-14.mjs prend les sommets q=(0,0,1), r=(1,0,2)
+et la conique de directions F(X,Y,Z)=XY−Z². La projection de leurs cônes
+communs hors de l'infini satisfait 9XY−(Y+Z)²=0, un polynôme quadratique.
+Le script teste exactement des points rationnels de cette intersection,
+les directions distinctes et l'absence de cinq marques alignées.

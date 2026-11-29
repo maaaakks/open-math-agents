@@ -1,0 +1,147 @@
+Erdős 101 — journal de recherche, itération 13
+
+Deux pivots ne peuvent pas être relevés ensemble
+
+Le relèvement de l’itération 12 attribuait
+une hauteur h_B nulle sur le rôle pivot
+et non nulle ailleurs. Si h_A et h_B
+sont disponibles sur les mêmes droites,
+on peut les ajouter simultanément aux
+coordonnées homogènes des points. On
+obtient ainsi un jeu dans P⁴, toujours
+sans cinq points alignés.
+
+Dans la carte h_B=1, les marques de A
+sont dans un hyperplan et B est à l’infini.
+La normale h_A ne s’annule sur aucune
+direction de B. Les incidences se ramènent
+alors à des applications affines riches
+dont les paramètres concurrents sont
+sur une droite. Le théorème de Petridis,
+Roche-Newton, Rudnev et Warren, combiné
+à l’obstruction additive de l’itération 7,
+donne O(n² exp(−c(log n)^(1/5))) droites
+admettant les deux hauteurs.
+
+L’exclusion à densité fixe vaut aussi si
+chaque marque possède L hauteurs possibles
+dans chacun des deux relèvements et si
+log L=o((log n)^(1/5)). Le choix des
+représentants peut varier selon la droite.
+La capacité des droites devient O(L²) et
+le rang logarithmique du lemme de Sanders
+permet encore d’exclure la grande énergie.
+
+Appliquer successivement la réduction de
+l’itération 12 aux deux choix de pivot :
+dans une famille de δn² droites, au plus
+un rôle peut avoir moins de ε(δ)n³ triangles
+de Ménélaüs déséquilibrés. Ce résultat
+force donc un nombre cubique de triangles
+aux pivots non alignés pour au moins trois
+choix sur quatre. Dans le contexte H1,
+au moins deux de ces choix sont résiduels.
+Il reste à exploiter cette abondance pour
+extraire une courbe.
+
+Les identités d’interpolation et de
+concurrence sont vérifiées dans DoubleLift.lean.
+Le témoin exact a seize marques sans cinq
+et quatre porteuses. Les deux hauteurs
+produisent bien un relèvement de rang
+homogène cinq. Le lemme d’incidence et
+les conséquences asymptotiques sont sur
+papier dans double-lift-13.txt.
+
+https://arxiv.org/pdf/1911.03401
+https://arxiv.org/pdf/1011.0107
+
+Le quotient directionnel contient cinq marques
+
+L’assistant modèles renforce le résultat
+spatial de l’itération 12. Le retrait des
+triangles sur l’ombre de deux rôles finis
+et de B donne, dans une famille de densité
+fixe, un nombre cubique de paires de droites
+parallèles avec une vraie paire croisée.
+La direction b′ de cette paire est
+distincte de la direction commune b.
+Dans le plan des directions, la droite
+du quotient contient b, b′ et les trois
+directions des cordes des trois rôles.
+
+Les égalités entre deux de ces directions
+coûtent un nombre sous-cubique de témoins
+par l’énergie additive. Le comptage
+pondéré, puis la suppression des droites
+trop riches, conserve alors Ω(n²) droites
+distinctes à au moins cinq marques, dont
+deux directions de B. Cela montre pourquoi
+le quotient complet de l’itération 12
+ne satisfait pas l’interdit de cinq. On
+peut cacher une partie des directions
+de B et redésigner les marques sur une
+fraction des droites, sans pour autant
+obtenir l’interdit sur le jeu entier.
+
+Autre obstruction : choisir peu de vecteurs
+de corde réels pour chaque quadruple
+directionnel identifié ne conserve
+pas la densité en témoins. Le comptage
+par énergie dans chaque étoile écarte
+une palette d’échelles de taille
+sous-exponentielle en (log n)^(1/5).
+Le résultat porte sur la réutilisation
+des cordes réelles. Il reste possible
+d’introduire des calibrations nouvelles.
+
+Test de la branche aux pivots non alignés
+
+L’assistant géométrie construit des
+ensembles réels avec n^(3−o(1)) triangles
+de Ménélaüs déséquilibrés, leurs trois
+quatrièmes marques certifiées et un
+birapport ordonné commun. Les quatre rôles
+sont séparés dans deux coordonnées. Le
+produit cyclique des gains peut rester
+exactement 728/713. Les quatre choix de
+pivot peuvent simultanément avoir cet
+ordre de grandeur par quatre copies
+renommées et réalignées.
+
+Le test de neuf profils temporels
+et sphériques vérifie les 126 choix de
+cinq profils ainsi que les trois
+birapports. Après projection générique
+les jeux évitent les cinq alignés et
+toute courbe de degré fixé ne contient
+que n^o(1) marques. À densité cubique
+fixe, le cas reste ouvert. En particulier
+aucune implication avec perte de
+puissance, basée seulement sur le nombre
+de ces motifs et le birapport commun,
+ne peut fournir l’extraction recherchée.
+
+La note géométrique ajoute une contrainte
+locale utile. À birapport commun,
+Ménélaüs pour les pivots équivaut à Ceva
+pour les trois quatrièmes marques. Même
+sans fixer le birapport, l’ordre commun
+des quatre rôles exclut une conique passant
+par leurs six marques latérales. Enfin,
+une identité sur les carrés des normes
+exclut les triangles non collinéaires
+dans un relèvement à une sphère par couche
+aux centres affines en le temps.
+
+État de l’objectif
+
+La branche Ménélaüs est obligatoire pour
+au moins trois choix de pivot, mais
+le témoin presque cubique écarte une
+attaque qui ignorerait le seuil fixe.
+Le quotient directionnel doit perdre
+certaines marques pour redevenir admissible.
+Les estimations globales sont sur papier.
+Les identités formalisées et les tests
+exacts sont joints. Aucune PR soumise.

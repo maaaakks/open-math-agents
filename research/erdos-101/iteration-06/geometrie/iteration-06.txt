@@ -1,0 +1,222 @@
+Erdős 101 — itération 6 — sécantes, grille et concurrence
+
+1. Énoncés déjà publics et cible locale
+
+La réduction #7735 est fusionnée. Son H1 est l'extraction résiduelle
+ouverte. Son H2 (capture des centres extérieurs) possède déjà une
+preuve complète sur la branche principale, dans
+proofs/Erdos101.erdos_101.R1.H1.R1.H2.lean. Cette preuve formelle
+utilise les appariements ordonnés, des projectivités et la compacité.
+La réunion de H2 et d'Elekes–Szabó 4.3 donne déjà un raccourci
+qualitatif pour les QUADRUPLES. Parmi δn² quadruples avec au moins
+deux marques sur F, si une fraction constante a ses quatre marques
+sur F, appliquer 4.3. Sinon, désigner un centre extérieur par
+porteuse et retirer les centres de charge <δn/4. Il reste Ω(n²)
+porteuses et Ω(n) centres (une marque est sur O(n) porteuses).
+H2 capture sur G une fraction constante de ces centres à charge
+linéaire. Les porteuses qu'ils désignaient ont désormais au moins
+trois marques sur Z(FG). Répéter une fois, au besoin, et appliquer
+4.3 aux quadruples restants sur une courbe de degré borné.
+
+Pour les deux H1/H2 exacts de #42971, et H3 de #47773, le théorème
+4.1 d'Elekes–Szabó suffit déjà sur papier. Les deux rôles sur
+la même composante non linéaire sont permis. L'union de deux
+composantes non linéaires distinctes a degré ≥4 (trois, ≥6),
+et toute composante irréductible réelle non absolument irréductible
+a O_D(1) points réels, par Bézout avec un facteur conjugué. Ceux-ci
+coûtent O_D(n) droites. Les hypothèses de noyau lourd ne sont pas
+nécessaires à cet argument. Le vrai supplément de notre approche
+est une économie de puissance même avec le troisième rôle arbitraire,
+et donc la version quantitative pour deux marques de quadruples.
+
+R20 a déjà posé et borné conditionnellement la dimension de K₂
+(les hauteurs quadratiques le long des quadruples). Sa branche
+#74708 est fusionnée et isole exactement K₂=évaluations uniques des
+quadratiques planes ; ses deux sous-cibles sont la normalisation
+à taille contrôlée et la rareté du cas exact. La rigidité tangentielle
+à birapports fixés vient en aval de cette hypothèse et ne la force
+pas. La branche #68260 pose déjà la rareté uniforme des quadruples
+de même birapport, ainsi qu'une extraction par listes de birapports
+de budget linéaire. Les itérations 4–5 traitent quelques sous-cas
+supplémentaires à représentants homogènes contrôlés.
+
+2. Borne d'incidence élémentaire sur une grille
+
+Soient A,B⊂R, |A|,|B|≤n, une famille de ≤n² courbes planes, et
+k≥2 fixé. Supposons que tout k-uplet de points distincts appartient
+à au plus une courbe et que chacune des courbes traverse O(r)
+cellules d'une grille à r intervalles par axe. Alors le nombre
+I d'incidences avec A×B est O(n^{3−1/(2k−1)}).
+
+Preuve. Choisir r intervalles consécutifs par axe, chacun contenant
+au plus ⌈n/r⌉ marques, et séparer par des seuils hors des marques.
+Une cellule a au plus L=⌈n/r⌉² points. Sur tout couple (cellule,
+courbe) avec s<k incidences, le coût est au plus k−1, donc
+O(n²r) en tout. Pour s≥k on a s≤k binom(s,k). Comme les k-uplets
+de points de la cellule appartiennent à au plus une courbe, la
+charge des couples s≥k est ≤k binom(L,k) dans cette cellule. On
+obtient
+
+  I ≲ n²r + r²(n/r)^{2k}   pour 1≤r≤n.
+
+Prendre r=⌈n^{(2k−2)/(2k−1)}⌉ (ou r=n si nécessaire pour n petit).
+
+Condition de traversée. Un graphe de Möbius a au plus deux arcs
+monotones, séparés par son unique pôle éventuel. Sur chaque arc,
+les indices des intervalles en x et en y sont monotones, donc
+il traverse ≤2r−1 cellules (les cellules ouvertes suffisent car
+les séparatrices ne portent aucune marque). Le graphe appartient
+à une famille à k=3, par unicité d'une projectivité interpolant
+trois couples distincts de coordonnées. Ainsi I=O(n^{14/5}) par
+le raisonnement précédent, sans incidence générale de courbes.
+Le comptage par composition dans lemme-incidence.md donne donc
+toujours M=O(n^{19/10}) pour des extrémités sur une même conique.
+Le fichier MonotoneGrid.lean formalise les deux ingrédients propres
+aux graphes de Möbius : traversée de ≤2(m+n−1) cellules en scindant
+la carte selon le signe du dénominateur, et unicité du graphe à
+partir de trois abscisses communes distinctes par annulation d'un
+polynôme quadratique. Les deux lemmes compilent avec les seuls
+axiomes standard.
+
+Pour une courbe plane irréductible de degré E, une verticale ou
+horizontale traverse ≤r cellules. Sinon, écrire son équation
+F(x,y), de degré positif en x et y. Les intersections de F avec
+∂F/∂x et ∂F/∂y ont cardinal O(E²) par Bézout, car le degré des
+dérivées non nulles est strictement moindre que celui de F. Couper
+l'axe x à leurs abscisses réelles et aux zéros du coefficient
+dominant de F vu comme polynôme en y. Sur chacun des O(E²)
+intervalles complémentaires, les racines réelles en y sont simples,
+finies localement et réordonnées en ≤E fonctions analytiques. En
+effet aucun croisement ni disparition à l'infini n'est possible
+en un point intérieur (discriminant non nul et coefficient dominant
+non nul). Elles sont monotones car la dérivée implicite ne s'annule
+pas. Les niveaux x de coupure contiennent au plus E points réels
+chacun par Bézout. Cela donne O_E(r) cellules traversées. Pour
+des courbes absolument irréductibles distinctes à degré ≤E, prendre
+k=E²+1 par Bézout. Cela remplace aussi l'invocation de Pach–Sharir
+dans le lemme mixte général, après la projection sur la grille.
+
+3. Deux coniques distinctes par classes de carrés
+
+Pour deux coniques distinctes absolument irréductibles C₁,C₂,
+chacune avec des marques réelles, elles sont non singulières et
+paramétrables par P¹ sur R. Pour p hors des coniques et des ≤4
+tangentes communes complexes, chaque projection Cᵢ→P¹ est une
+couverture double, ramifiée en deux points : les deux tangentes du
+crayon de p (les intersections de sa droite duale et de la conique
+duale sont distinctes, par dualité, car p∉Cᵢ). Les deux couples
+de valeurs sont disjoints par exclusion des tangentes communes.
+Sur le corps du crayon, les deux extensions sont données par des
+racines carrées de discriminants. Dans chacune des deux classes
+de carrés, la valuation est impaire aux valeurs ramifiées et
+paire aux autres. Elles sont non triviales et distinctes, donc
+indépendantes, ce qui rend leur produit fibré R_p irréductible.
+
+Vu de C₂, R_p est encore une couverture double ramifiée en quatre
+points : les intersections de C₂ avec les deux tangentes à C₁
+issues de p. Ces intersections sont distinctes et simples. Fixer
+un de ces points y₀. La couverture R_q peut être ramifiée en y₀
+uniquement si q se trouve sur une des ≤2 tangentes à C₁ par y₀.
+Sous l'interdit de cinq on perd O(1) centres q par p. Pour les
+autres p,q les deux nouvelles classes de carrés sur C₂ sont
+distinctes, donc la composition est encore irréductible. Les
+projections de la composition sur le premier et sur le dernier
+paramètre de C₁ sont de degré ≤4. L'oubli du point intermédiaire
+est génériquement injectif car il est l'intersection des deux
+droites si elles sont distinctes. Une image composée a bidegré
+au plus (4,4) dans P¹×P¹. Deux images distinctes se rencontrent
+en au plus 32 points (Bézout multihomogène). Pour éviter cet
+ingrédient, la borne affine de degré ≤8 et le Bézout usuel
+donnent la version moins fine avec 64 points d'intersection.
+
+La charge des paires (p,q) donnant une image fixée est bornée.
+Sur le premier paramètre figurent des points branchés issus des
+deux tangentes à C₂ par p, car la ramification se conserve en
+composition. Le nombre total de valeurs de branchement est borné
+par Riemann–Hurwitz ou par les discriminants de degré borné. Ces
+deux valeurs récupèrent p comme l'intersection de deux tangentes
+à C₂. Il n'y a qu'un nombre borné de choix ; idem pour q. Employer
+le §2 avec k=33 directement dans les paramètres bijectifs sur les
+marques. Le Cauchy–Schwarz de lemme-incidence.md donne
+
+  M = O(n^{2−1/130})
+
+pour les triples distincts aux centres arbitraires. Avec k=65
+on obtient O(n^{2−1/258}) seulement par Bézout usuel. Cette
+version n'utilise pas de groupe de monodromie non abélien ni
+d'incidence générale entre points et courbes.
+
+4. Audit des singularités dans la preuve générale
+
+Pirola–Schlesinger, proposition 2.7, donne le diviseur de
+branchement universel et attribue à chaque branche singulière de
+la normalisation le support dual du point correspondant. Les
+lignes du plan initial passant par un point singulier sont donc
+les seules valeurs de crayon éventuellement branchées qui ne
+sont pas dans le dual de la courbe. La liste exclue dans la note
+est plus large que la liste exacte du lemme 2.8 : elle inclut les
+tangentes passant par un point singulier, ainsi que les droites
+par deux points singuliers, entre les deux courbes également.
+Cela assure la transversalité au diviseur réduit dans chaque
+crayon (proposition 2.4), puis la simplicité aux valeurs tangentes
+choisies car elles évitent les autres composantes de ce diviseur.
+Les tangentes ordinaires se trouvent dans le dual lisse, hors ces
+intersections ; les tangentes communes aux deux duales sont
+écartées entre courbes distinctes. La transposition à l'une de ces
+tangentes reste donc valable même si d'autres valeurs du crayon
+ont des défauts singuliers.
+
+Taille uniforme des choix exclus : polaires et bidualité bornent
+le degré de chaque dual par d(d−1), l'intersection avec une
+droite duale est finie pour tout point car la duale n'est pas une
+droite, et les ensembles singuliers ont taille bornée (Bézout
+avec une dérivée). La normalisation sur la courbe initiale est
+bijective sur les marques dès qu'on écarte les points singuliers.
+La suppression de O_D(1) points de P coûte O_D(n) droites sous
+no-five. Avant et après changements de base, une couverture finie
+sur une courbe lisse est plate (module fini sans torsion). Il n'y
+a ainsi pas de composante verticale dans le produit qui puisse
+produire un chemin marqué perdu. La surjectivité de la normalisation
+géométrique suffit à relever les chemins marqués, même sur une
+fibre spéciale où un antécédent n'est pas réel. Leur image par
+oubli dans l'espace des marques est réelle, ce qui suffit au
+comptage de grille. Les deux projections des images sont dominantes
+et de degré borné, donc les images ne sont pas verticales ni
+horizontales. L'irréductibilité géométrique garantit que les
+images définies sur R n'ont pas plus d'une composante complexe.
+
+5. Passage combinatoire de l'incidence totale à l'énergie
+
+Pour z∈W, soit S_z l'ensemble des paires marquées (x,y)∈U×V,
+distinctes de z et dont la droite passe par z. Pour chaque x∈U,
+si x≠z, la droite xz porte au plus deux y de S_z : x et z sont
+déjà deux marques distinctes et U,V sont disjoints. Donc
+|S_z|≤2|U|. Les quadruples de l'étape `Erdos101.erdos_101.
+R1.H2.R1.H2.R3.H2` se plongent, après permutation des quatre
+coordonnées, dans l'union des S_z×S_z. Par conséquent
+
+  |Q| ≤ Σ_z |S_z|² ≤ 2|U| Σ_z |S_z|.
+
+Ainsi une borne o(n²) sur le nombre total de triples marqués
+donne directement o(n³) pour le parent énergie. Aucun contrôle
+sur la contribution individuelle o(n²) d'un centre n'est requis.
+Le H3 de #48071 imposait ce contrôle et échoue sur les cercles
+concentriques, tandis que l'implication Lean de sa réduction est
+valide. Le fichier séparé SecantEnergy.lean code le passage
+avec les quadruples dans le même ordre que l'étape officielle.
+Le noyau Lean a vérifié `concurrent_card_le` et
+`concurrent_le_of_total` avec les seuls axiomes standard. Ce
+dernier lemme prend une borne (η/2)n² sur le total des sécantes et
+renvoie directement la borne ηn³ de l'étape officielle.
+
+Sources primaires consultées
+
+https://github.com/lefttosolve2/open-math-agents/pull/7735
+https://github.com/lefttosolve2/open-math-agents/blob/main/proofs/Erdos101.erdos_101.R1.H1.R1.H2.lean
+https://github.com/lefttosolve2/open-math-agents/pull/42971
+https://github.com/lefttosolve2/open-math-agents/pull/47773
+https://github.com/lefttosolve2/open-math-agents/pull/48071
+https://github.com/lefttosolve2/open-math-agents/pull/74708
+https://github.com/lefttosolve2/open-math-agents/pull/68260
+https://arxiv.org/pdf/math/0312375 (propositions 2.4, 2.7 et lemme 2.8)
+https://link.springer.com/article/10.1007/s00454-023-00556-3 (théorèmes 4.1, 4.3, 5.2)

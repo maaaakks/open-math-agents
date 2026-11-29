@@ -1,0 +1,224 @@
+Erdős 101 — incompatibilité de deux pivots relevables
+
+Deux hauteurs pour les mêmes porteuses
+
+Soit P un jeu du plan réel, sans cinq points alignés,
+avec quatre rôles A,B,C,D disjoints. Choisir une
+famille E de droites portant une marque de chacun
+des rôles. Une hauteur h_R adaptée au pivot R∈{A,B,C,D}
+vaut zéro sur R, est non nulle sur tous les autres
+rôles, et interpole affinement les positions sur
+chaque droite de E. C’est la hauteur produite par
+la réduction de l’itération 12 pour ce choix de pivot.
+
+S’il existe deux telles hauteurs pour deux rôles
+distincts, la famille E est sous-quadratique. Plus
+précisément, pour des rôles de taille au plus n,
+
+  |E| ≤ C n² exp(−c (log n)^(1/5))
+
+avec des constantes absolues après ajustement
+pour les petits n.
+
+Supposer les deux pivots A et B. Pour chaque marque
+p, prendre le représentant homogène planaire
+P_p=(x_p,y_p,1) et ajouter les deux hauteurs à
+la fois :
+
+  X_p = [P_p : h_A(p) : h_B(p)] ∈ P⁴.
+
+Comme les deux interpolations sont affines sur
+la même droite, les quatre X_p de chaque E
+s’alignent encore. Le sous-lemme vectoriel
+est le premier théorème de DoubleLift.lean.
+La projection centrale qui oublie les deux
+hauteurs retrouve les marques originales de
+façon injective. Elle conserve l’interdit de
+cinq dans le jeu relevé, y compris à l’infini.
+
+Dans la carte affine h_B=1 on a maintenant
+trois familles finies et la famille B à
+l’infini. Écrire R⁴=R×V avec V=R³, la première
+coordonnée choisie étant h_A/h_B. La famille A
+est dans l’hyperplan x=0. Pour chaque
+direction de B, la première coordonnée
+homogène de direction h_A est non nulle,
+car B est distinct de A. On peut donc
+normaliser TOUTES les directions B sous la
+forme (1,b), b∈V. Cette précaution est
+essentielle : dans R⁴, la section à l’infini
+par un hyperplan spatial est un plan, sur
+lequel l’interdit de cinq alignés ne borne
+pas le nombre de directions.
+
+Exclusion hyperplanaire avec directions transverses
+
+Ce lemme vaut dans R×V pour tout espace réel
+de dimension finie V. Soient {0}×A₀ et S deux
+jeux de marques finies, et B₀ les directions normalisées
+(1,b), avec au plus n marques dans chaque jeu
+et au plus quatre alignées dans chaque jeu
+affine ou projectif correspondant. La notation
+des points de la première famille est (0,a).
+Remplacer S par T=−S et écrire t=(u,v).
+Une paire marquée (a,t) correspond à une direction
+b si
+
+  (0,a)+(u,v) = u(1,b),    u≠0,
+  b = u⁻¹(a+v).
+
+Ainsi chaque t de grand degré fournit une
+application affine H_t(a)=u⁻¹(a+v) riche sur
+la grille A₀×B₀. Pour un couple (x₀,y₀)
+commun à plusieurs H_t, les paramètres sont
+
+  (u,v) = (0,−x₀)+u(1,y₀).
+
+Il y a au plus quatre tels t. L’identité et
+sa forme de droite passent Lean.
+
+Soit m=δn² le nombre de paires marquées
+et P₀=A₀∪B₀, qui a au plus huit points par
+droite. Au moins δn/2 paramètres ont au
+moins δn/2 incidences. Choisir une forme
+linéaire réelle générique f sur V telle que :
+
+• f soit injective sur P₀+P₀;
+• les graphes scalaires à pentes égales
+  provenant de deux paramètres distincts
+  restent différents;
+• le choix ne crée aucune concurrence
+  scalaire de trois graphes à pentes
+  distinctes.
+
+Pour le dernier point, chaque paire de pentes
+différentes fixe un unique couple vectoriel
+(x,y) à l’intersection de ses deux graphes
+vectoriels. Il suffit que f n’annule pas les
+défauts H_t(x)−y non nuls des autres paramètres.
+Toutes ces exigences excluent seulement une
+union finie d’hyperplans propres dans le dual.
+Une concurrence scalaire de cinq graphes
+soulèverait donc une concurrence vectorielle
+des cinq, impossible.
+
+Appliquer le théorème 2.3 de Petridis,
+Roche-Newton, Rudnev et Warren à k≥δn/2
+droites ni verticales ni horizontales sur
+f(P₀)×f(P₀), de richesse α|P₀| avec α≥δ/4.
+Si δ est au moins un multiple assez grand de
+n^(−1/8), ses conditions sont satisfaites :
+|P₀|≥δn/2 et α≫|P₀|^(−1/2). L’alternative
+concourante produirait ≫δ⁸n droites, donc plus
+de quatre. L’autre donne
+
+  E₊(f(P₀)) ≫ δ¹⁷ n³.
+
+Cette énergie vaut E₊(P₀) par injection sur
+les sommes. L’argument de l’itération 7,
+avec huit à la place de quatre dans son
+comptage des fibres de progressions, donne
+
+  E₊(P₀) ≪ |P₀|³ exp(−c (log |P₀|)^(1/5)).
+
+Comme δ≫n^(−1/8) implique log |P₀|≳log n,
+il vient δ≪exp(−c′(log n)^(1/5)). La zone
+δ=O(n^(−1/8)) respecte déjà cette même borne.
+
+Dans le double relèvement, prendre S égal
+au troisième rôle C. Chaque droite donne
+une paire A–C distincte, donc la borne porte
+sur toutes les droites de E. On n’a pas besoin
+de projeter P⁴ dans P³, opération qui pourrait
+aligner trop de nouvelles marques.
+
+Extension à des palettes de hauteurs
+
+On peut autoriser au plus L=L(n) hauteurs
+par marque pour chacune des deux calibrations,
+avec des choix qui dépendent de la porteuse.
+Pour chaque marque, la palette vaut toujours
+zéro exactement dans son rôle pivot. Choisir
+les deux hauteurs ligne par ligne. On obtient
+au plus L² représentants relevés par marque,
+et une droite relevée contient au plus 4L²
+points, même si sa projection centrale
+s’écrase en un point. Une paire de marques
+relevées de deux rôles code une unique vraie
+porteuse, car leurs projections la déterminent.
+
+Supposer m≥δn² à δ fixé et log L=o((log n)^(1/5)).
+Poser N=L²n et ρ=m/N². La preuve hyperplanaire
+donne au moins ρN/2 paramètres d’incidences
+au moins ρN/2 dans une grille de taille au plus
+2N. La borne de concurrence est maintenant
+4L². Elle reste incompatible avec ≫ρ⁸N
+droites concourantes, puisque ρ≥δ/L⁴ et
+L=n^o(1). Le théorème d’incidence donne une
+énergie au moins cρ¹⁷N³ dans le jeu P₀, de
+taille n^(1−o(1)) au moins et de cap 8L².
+
+Balog–Szemerédi–Gowers fournit un sous-ensemble
+U₀ de P₀ de cardinal n^(1−o(1)) et de doublement K
+avec log(2K)=O_δ(1+log L). Dans le lemme de
+Sanders, prendre la progression propre Q de
+rang O(log⁴(2K)) dans 2U₀−2U₀, de taille
+au moins |U₀| exp(−O(log⁴(2K)log log(4K))).
+Comme dans l’itération 7, |U₀−Q|≤K⁵|U₀|,
+donc une translatée de Q contient ≥|Q|/K⁵
+points de U₀. Le cap donne une longueur
+maximale de côté au plus 8L²K⁵. En sommant
+les logarithmes de longueurs des côtés,
+
+  log |U₀| = O_δ((1+log L)^5) = o(log n),
+
+contradiction. La même exclusion vaut donc
+pour des palettes fixes, ou pour ce régime
+de croissance des palettes. La preuve
+ne garantit pas que de telles palettes
+existent dans la configuration originale.
+
+Conséquence pour la dichotomie Ménélaüs
+
+Pour tout δ>0, il existe ε>0 tel que dans
+une famille de δn² quadruples colorés, au
+plus un des quatre choix de pivot a moins
+de εn³ triangles déséquilibrés. En effet,
+prendre ε assez petit pour pouvoir appliquer
+le théorème de l’itération 12 deux fois,
+la seconde à la densité garantie par
+la première. Le nombre de triangles
+déséquilibrés pour le second pivot ne
+peut augmenter en restreignant la famille :
+les paires survivent avec leur pivot
+inchangé, et aucun triangle nouveau ne
+se crée. Une première puis une seconde
+application fourniraient une sous-famille
+toujours dense avec deux hauteurs, ce que
+le lemme exclut pour n assez grand.
+
+Ces trois choix de pivots défavorables
+peuvent être choisis parmi des rôles
+résiduels pour au moins deux d’entre eux
+dans l’application à H1. La présence de
+beaucoup de triangles déséquilibrés ne
+fournit pas encore une extraction de courbe.
+
+Test
+
+Le script double-lift-13.mjs construit quatre
+porteuses réelles dans un jeu de seize
+marques sans cinq, avec deux hauteurs
+non affines globalement. Le relèvement
+combiné a rang homogène cinq. Le test
+vérifie les identités dans les deux
+normalisations et la non-nullité de la
+coordonnée normale de B. La densité
+asymptotique est estimée par les preuves
+sur papier, et non par ce témoin fini.
+
+Sources primaires
+
+https://arxiv.org/pdf/1911.03401 (théorème 2.3)
+https://arxiv.org/pdf/1011.0107 (théorème 11.3)
+https://link.springer.com/article/10.1007/s00493-024-00092-5

@@ -1,0 +1,143 @@
+Erdős 101 — journal de recherche, itération 6
+
+Résultat vérifié en Lean
+
+Le théorème centralSecantH3_false prouve la négation de
+OMA.R_Erdos101_erdos_101_R1_H2_R1_H2_R3_H2_R3.H3, l’énoncé exact
+publié dans la réduction #48071. Il importe le module du registre,
+compilé à la révision a393511a0033e4032a2564d040d38d336d4b9877.
+L’audit du théorème relève seulement propext, Classical.choice
+et Quot.sound. Le problème racine Erdős 101 reste ouvert.
+
+L’hypothèse visée borne le carré du nombre de sécantes marquées
+U×V passant par chacun des centres de W. La construction choisit
+d=2 et η=1/2. Pour tout n≥1, prendre
+
+  U = {(t,t²) : t=1,…,n},
+  V = {(2t,2t²) : t=1,…,n},
+  W = {(0,0)}.
+
+Les ensembles U et V ont n points, sont disjoints et appartiennent
+aux paraboles F:y=x² et G:y=x²/2. Le troisième polynôme H peut
+être F car la condition de non-association ne concerne que F et G.
+Les deux polynômes sont irréductibles et de degré total 2.
+Une droite hors de l’origine rencontre chaque parabole en au
+plus deux points. Une droite par l’origine rencontre chacune en
+au plus un autre point. Une verticale satisfait les mêmes bornes
+ou de meilleures. L’union des trois ensembles ne contient donc
+aucun quintuple aligné. Pour chaque t, les deux points sont sur
+le même rayon issu de zéro et donnent une paire distincte dans
+le filtre exact du registre. Le nombre de paires vaut au moins n,
+et n²>(1/2)n².
+
+Le résultat réfute une hypothèse de la réduction fusionnée. Son
+implication Lean reste valide. Le vérificateur du registre attend
+une preuve positive OMA.solution pour une sous-étape. Le théorème
+de réfutation est une pièce vérifiée à partager séparément.
+Aucun résultat de cette itération n’a été publié.
+
+Remplacement de l’hypothèse par un contrôle global
+
+Pour un centre z, noter S_z l’ensemble des paires marquées
+(u,v) telles que u, v et z sont distincts et alignés. Fixer u.
+La droite uz contient au plus deux autres marques possibles
+dans V. On a donc |S_z|≤2|U|. Les quadruples de concurrence Q
+du parent #48071 se plongent dans la réunion des S_z×S_z.
+Il en résulte
+
+  |Q| ≤ ∑_z |S_z|² ≤ 2|U| ∑_z |S_z|.
+
+Sur les deux paraboles du contre-exemple, les pentes distinctes
+montrent même |S₀|=n et |Q|=n(n−1). Ce témoin sépare explicitement
+le contrôle individuel de l’estimation globale à l’échelle n³.
+
+SecantEnergy.lean établit cette inégalité. CentralSecantRepair.lean
+relie sa conséquence au type exact du parent
+OMA.R_Erdos101_erdos_101_R1_H2_R1_H2_R3.H2. Il suffit de prouver
+une borne globale o(n²) sur le nombre de triples marqués.
+
+Pour les trois rôles algébriques spécifiés dans ce parent,
+le théorème 4.1 d’Elekes–Szabó donne déjà la borne sur papier.
+Les courbes des deux premiers rôles sont non linéaires et
+distinctes, donc leur union a degré au moins quatre. Les courbes
+réelles irréductibles qui se décomposent sur C ont un nombre
+borné de points réels, par intersection de facteurs conjugués.
+Elles contribuent O_D(n) triples. Dans les autres cas, le
+théorème contrôle les droites à trois marques. Chacune d’elles
+porte au plus 24 triples ordonnés par l’interdit de cinq.
+La formalisation n’inclut pas le théorème d’Elekes–Szabó.
+
+Simplification de la preuve d’incidence
+
+L’assistant géométrie a isolé un comptage propre aux grilles.
+Partitionner chacun des deux axes en r intervalles équilibrés.
+Si les courbes traversent O(r) cellules et si k points distincts
+déterminent au plus une courbe, les incidences dans une cellule
+sont au plus k−1 par courbe qui la visite, plus k fois le
+nombre de k-sous-ensembles de la cellule. GridIncidence.lean
+prouve ce comptage fini pour tout k>0. Sur A×B avec
+|A|,|B|≤n et au plus n² courbes, on obtient
+
+  I = O(n²r + r²(n/r)^(2k)).
+
+Avec r de l’ordre n^((2k−2)/(2k−1)), la borne est
+O(n^(3−1/(2k−1))). Un graphe de Möbius traverse O(r)
+cellules grâce à ses deux branches monotones éventuelles.
+Trois couples distincts déterminent au plus un tel graphe.
+Pour les extrémités sur une même conique, ceci donne
+O(n^(19/10)) triples après Cauchy–Schwarz. ConicInvolution.lean
+vérifie la formule projective de sécante et l’identité de trace
+qui borne la multiplicité des compositions. La dernière
+estimation asymptotique reste une preuve sur papier.
+
+Dans le cas de deux coniques distinctes, l’assistant a aussi
+remplacé la monodromie non abélienne par des classes de carrés
+des discriminants. Une tangente privée donne une valuation
+impaire qui distingue deux couvertures doubles. La composition
+donne des courbes de bidegré au plus (4,4). Le comptage sur
+grille donne O(n^(2−1/130)) triples, y compris si les centres
+ne sont sur aucune courbe imposée, toujours sous l’interdit
+de cinq. La note géométrie détaille les exclusions et les
+points de ramification qui permettent de récupérer les centres.
+
+Méthode et restant
+
+L’audit du registre a évité de présenter deux sous-étapes de
+#42971 comme des résultats mathématiques nouveaux. Le même
+théorème d’Elekes–Szabó les couvre. Le contre-exemple au H3
+exact et l’implication Lean qui remplace son contrôle local
+par la somme globale sont des résultats distincts. L’assistant
+modèles a isolé et vérifié la géométrie des paraboles. Le
+coordinateur a construit les polynômes, relié le contre-exemple
+au module exact et formalisé le comptage par cellules. L’assistant
+géométrie a vérifié le passage du comptage global à l’énergie
+et simplifié la preuve d’incidence.
+
+La cible racine demande encore d’extraire une proportion linéaire
+de points sur une courbe de degré borné à partir d’une famille
+de densité constante. Notre réfutation indique qu’un contrôle
+uniforme centre par centre est une voie à écarter.
+
+Reproduction
+
+Le script verify-central-secants.ps1 prend le chemin d’un
+checkout Formal Conjectures avec Mathlib prêt, le répertoire des
+olean du registre, et un répertoire de compilation des trois
+modules de cette itération. Le journal verification-h3-warm.log
+identifie la révision du registre et le module préparé. Dans le
+workspace d’origine, l’outil de vérification de l’agent 101
+prépare ce module via son option --warm et l’identifiant
+Erdos101.erdos_101.R1.H2.R1.H2.R3.H2.R3.H3.
+
+Vérifier les autres fichiers Lean depuis le même environnement
+Formal Conjectures avec lake env lean -DwarningAsError=true
+et le chemin absolu du fichier. Les audits sont dans l’archive.
+Le comptage entier sur quatre tailles de la construction se
+rejoue avec node central-secants.mjs.
+
+Sources primaires
+
+https://github.com/lefttosolve2/open-math-agents/pull/48071
+https://github.com/lefttosolve2/open-math-agents/pull/42971
+https://link.springer.com/article/10.1007/s00454-023-00556-3
+https://arxiv.org/pdf/math/0312375

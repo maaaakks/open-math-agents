@@ -1,0 +1,154 @@
+Erdős 101 — exclusion d'un seul rôle à l'infini
+
+Théorème
+
+Dans un espace affine réel de dimension finie, soient Q, C et T trois
+jeux disjoints de marques finies, et B un jeu de directions à l'infini.
+Chaque jeu contient au plus n marques. Chaque droite affine contient
+au plus quatre marques de Q et au plus quatre de T; chaque droite
+projective à l'infini contient au plus quatre marques de B. On choisit
+des droites distinctes, chacune portant une marque désignée de chacun
+des quatre rôles. Le choix est fixé sur chaque droite. Le nombre de ces
+porteuses est o(n²), uniformément en la configuration et la dimension.
+En particulier, ce résultat s'applique à tout relèvement projectif
+simple d'Erdős 101 qui place un rôle à l'infini.
+
+Plus précisément, dans l'ombre tripartite de ces porteuses sur Q,C,T,
+le nombre de triangles de sommets géométriquement non collinéaires
+est O(n³ exp(−c(log n)^(1/5))) avec une constante absolue c>0.
+
+1. Gel d'une direction
+
+Construire l'ombre Q–C–T en incluant les trois arêtes finies de chaque
+porteuse. Pour un triangle (q,c,t) de l'ombre, noter b₁, b₂, b₃ les
+directions respectives de qc, qt, ct. Si q,c,t ne sont pas alignés,
+ces trois directions sont distinctes et appartiennent à la même droite
+projective à l'infini, celle du plan affine engendré par le triangle.
+
+Supposons qu'il y ait τn³ tels triangles. Fixer b₁ en conserve au moins
+τn², puisque |B|≤n. Pour chaque b₂ apparaissant, b₃ doit appartenir
+à la droite b₁b₂ dans B, à l'exclusion de b₁,b₂. Il y a au plus deux
+choix. Garder le plus fréquent, séparément pour chaque b₂, conserve
+au moins (τ/2)n² triangles. Un couple (q,b₂) en désigne au plus un:
+les porteuses de q de directions b₁ et b₂ fixent c et t respectivement.
+Chaque ligne porteuse est géométriquement unique pour ce couple
+point–direction et apporte une seule marque désignée par rôle.
+
+Fixer un vecteur u représentant b₁. Pour chaque q retenu, écrire
+c=q+s(q)u avec s(q)≠0. Ce scalaire dépend seulement de q. Pour chaque
+b₂ retenu et son choix modal b₃, il existe un vecteur non nul v_b₂
+unique ayant direction b₂ et tel que v_b₂−u ait direction b₃. En effet,
+la droite vectorielle R b₂ et la droite affine u+R b₃ sont dans le
+même plan vectoriel et ont des directions distinctes. Leur intersection
+ne peut être zéro car b₁≠b₃. En divisant le triangle par s(q) après
+translation par −q, on obtient
+
+    t = q + s(q) v_b₂.
+
+La même identité en coordonnées abstraites est vérifiée dans SinglePivot.lean.
+Le jeu V des v_b₂ a au plus n éléments et au plus quatre marques sur
+une droite. Une droite à travers zéro contient au plus un élément de V
+car les directions sont injectives. Une autre droite se projette sur
+une droite de directions et la même injectivité donne la borne quatre.
+
+2. Grille scalaire et énergie
+
+Le jeu P=V∪T a au plus huit marques par droite. Les homothéties
+H_q(z)=q+s(q)z, pour q∈Q retenus, donnent ensemble au moins (τ/2)n²
+incidences distinctes avec V×T. Elles sont distinctes, de pente non
+nulle, et chacune possède au plus n incidences. Au moins τn/4 d'entre
+elles ont au moins τn/4 incidences. Toute concurrence vectorielle en
+(z,w) a ses q sur la droite q=w−s(q)z, ou en un seul point si z=0.
+Le nombre d'homothéties concourantes est donc au plus quatre.
+
+Choisir une forme linéaire réelle f injective sur P+P et séparant les
+ordonnées à l'origine f(q) pour les pentes égales. Pour chaque paire de
+pentes différentes, calculer l'unique concurrence vectorielle (z,w).
+Pour chaque autre H_r dont le défaut H_r(z)−w est non nul, exiger que
+f n'annule pas ce défaut. Ces conditions évitent une union finie
+d'hyperplans propres et sont réalisables en toute dimension finie.
+La grille scalaire f(P)×f(P) contient alors les incidences riches; aucune
+nouvelle concurrence de cinq droites ne peut apparaître. L'injection
+sur les sommes donne E₊(f(P))=E₊(P), même si f(P) lui-même est un jeu
+scalaire.
+
+Le théorème 2.3 de Petridis–Roche-Newton–Rudnev–Warren s'applique à
+k≥τn/4 droites non horizontales et non verticales de richesse relative
+α≥τ/8 sur une grille de côté M=|P|≤2n. Si τ≫n^(−1/8), sa condition
+α≫M^(−1/2) suit de M≥τn/4. L'alternative de concurrence fournirait
+≫α⁶k²/M≫τ⁸n droites concourantes et échoue au-delà de la constante
+appropriée. L'autre alternative donne E₊(P)≫α¹⁴k³≫τ¹⁷n³.
+
+Pour la contradiction qualitative, une telle énergie à τ fixé donnerait,
+par Balog–Szemerédi–Gowers puis Freiman dans le groupe sans torsion
+engendré par P, un sous-ensemble de taille Ω_τ(n) et de densité fixe
+sur une progression propre de rang borné. Un côté de longueur
+tendant vers l'infini contredit le cap huit en comptant ses fibres.
+Pour la borne quantitative annoncée, l'argument de l'itération 7 via
+Sanders donne E₊(P)≪n³exp(−c(log n)^(1/5)) avec le même cap huit.
+Voici son contenu. Si K₀=|P|³/E₊(P), BSG produit A⊂P de taille
+≫|P|/K₀ et de différence |A−A|≤K|A| avec K≪K₀⁴. Sanders produit
+dans 2A−2A une progression propre symétrique de rang O(log⁴(2K))
+et de taille ≥|A|exp(−O(log⁴(2K)log log(4K))). La borne de Plünnecke
+|3A−2A|≤K⁵|A| et le comptage des translations donnent un translaté
+de cette progression contenant au moins une fraction K⁻⁵ de ses
+points dans A. Ses fibres, parallèles au plus grand côté, contiennent
+au plus huit points de A; ce côté a longueur au plus 8K⁵. On obtient
+log |A|=O(log⁵(2K)), d'où la borne. La condition |P|≥τn/4 entraîne
+log |P|≫log n dans le régime τ≫n^(−1/8); en dessous de ce régime,
+la borne annoncée sur les triangles est déjà satisfaite.
+
+3. Du comptage aux porteuses
+
+Les triangles de Q–C–T qui sont géométriquement collinéaires sont
+exactement les vrais triangles désignés. En effet deux sommets fixent
+la droite, qui porte une unique marque désignée dans chacun des trois
+rôles. Deux porteuses distinctes donnent des triangles disjoints en
+arêtes. À partir de δn² porteuses, le lemme de retrait des triangles
+donne donc Ω_δ(n³) triangles en tout sur au plus 3n sommets, dont
+seulement O(n²) collinéaires. Cela contredit la borne du paragraphe 2.
+
+Les mêmes arguments fonctionnent si on remplace les différents caps
+quatre par une constante fixée; la sélection modale perd alors un
+facteur constant et la concurrence scalaire est bornée. En particulier,
+autoriser un choix de hauteur non nulle dans une palette de taille
+fixée par marque finie ne rétablit pas une densité positive. Garder
+un choix de représentants par vraie porteuse, à hauteur zéro pour B.
+Les jeux finis relevés ont taille O(n) et cap O(1) car une droite se
+projette sur une droite originale ou se contracte en une marque. Le
+cas contracté contient au plus la taille de la palette. La marque de B
+à l'infini reste unique et le vrai quadruple fixé de chaque porteuse
+originale donne une seule porteuse relevée. Deux telles droites ne
+peuvent coïncider sans avoir la même image originale.
+
+4. Conséquence sur H1
+
+Le lemme direct de l'itération 12, renforcé dans geometrie/iteration-14.txt,
+dit que peu d'exceptions à des palettes exactes de défauts de Ménélaüs
+conduisent à un relèvement simple d'une sous-famille dense. Ce cas est
+désormais exclu pour n assez grand. Pour tout δ>0 et entier K≥1 fixés,
+il existe ε(δ,K)>0 tel que, pour chacun des quatre choix de pivot et
+chacun des trois choix du rôle d'ancrage, toute famille de palettes de
+K défauts exacts par ancre laisse au moins ε(δ,K)n³ triangles hors palette.
+En prenant partout la palette {1}, on obtient beaucoup de triangles
+déséquilibrés pour chacun des quatre pivots, sans passer par le double
+relèvement de l'itération 13. L'extraction d'une courbe à partir du cas
+de défauts variés reste ouverte. La preuve sur papier ne ferme pas H1.
+
+Le test single-pivot-14.mjs contrôle exactement un jeu de 42 marques,
+20 porteuses, 8 triangles non collinéaires partageant leur première
+direction et deux choix réels de direction transversale pour l'une
+des fibres. La sélection modale conserve 7 triangles. Les quatre
+homothéties vectorielles ont au plus deux graphes concourants dans
+ce témoin, et aucune droite des marques ne porte cinq points.
+
+Sources primaires
+
+Petridis, Roche-Newton, Rudnev et Warren, théorème 2.3
+https://arxiv.org/abs/1911.03401
+Reiher et Schoen, Balog–Szemerédi–Gowers, théorème 1.1
+https://link.springer.com/article/10.1007/s00493-024-00092-5
+Sanders, Bogolyubov–Ruzsa et Freiman, théorèmes 11.3 et 11.4
+https://arxiv.org/abs/1011.0107
+Fox, lemme de retrait pour le graphe triangle
+https://annals.math.princeton.edu/2011/174-1/p17

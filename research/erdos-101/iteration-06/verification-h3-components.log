@@ -1,0 +1,5 @@
+'Erdos101SecantCurves.parabola_irreducible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos101SecantCurves.parabola_totalDegree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos101SecantCurves.parabolas_not_associated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos101Radial.ray_noFive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos101Radial.ray_pair_count' depends on axioms: [propext, Classical.choice, Quot.sound]

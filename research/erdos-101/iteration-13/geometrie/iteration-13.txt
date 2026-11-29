@@ -1,0 +1,262 @@
+Erdős 101 — triangles de Ménélaüs et trois quatrièmes marques
+
+1. Deux tests projectifs sur un seul triangle
+
+Soient A,C,D trois sommets non collinéaires d'un triangle
+de l'ombre. Chaque côté cyclique X→Y porte un pivot b_e
+de rôle B, et une quatrième marque q_e du rôle visible
+manquant. Noter u_e et v_e les gains signés de X vers Y,
+mesurés depuis b_e et q_e respectivement. Dans les
+coordonnées homogènes des sommets, les deux marques ont
+pour représentants Y−u_e X et Y−v_e X.
+
+Si les trois vraies porteuses ont le même birapport
+ordonné, normalisé par B=∞, A=0, C=1, D=t, alors
+
+  v_AC/u_AC = (t−1)/t,
+  v_CD/u_CD = t,
+  v_DA/u_DA = −1/(t−1).
+
+Chaque facteur est le birapport de la paire de marques
+latérales avec les deux sommets, donc on peut le calculer
+dans la normalisation propre au côté. Le produit vaut −1,
+et ∏v_e=−∏u_e. Les pivots sont collinéaires si ∏u_e=1
+(Ménélaüs). Les céviennes de q_e, reliant chaque q_e au
+sommet opposé, concourent si ∏v_e=−1 (Ceva). Pour vérifier
+Ceva ici, la première cévienne donne x/y=−v_AC, la
+deuxième y/z=−v_CD et la troisième z/x=−v_DA;
+les coordonnées d'un éventuel point commun sont non nulles.
+Ainsi l'équilibre des pivots équivaut à la concurrence
+des trois céviennes réelles pour un birapport commun.
+
+De plus, les six marques b_e,q_e ne sont sur aucune
+conique, même réductible, dès que l'ordre des quatre rôles
+est identique sur toutes les porteuses (à renversement
+près). En effet une forme quadratique nulle sur les deux
+marques d'un côté impose F(Y)/F(X)=u_ev_e si ses valeurs
+aux sommets sont non nulles. Si F(X)=0 pour un sommet, le
+quadratique restreint au côté a trois racines distinctes
+et y est identiquement nul. Propager aux autres côtés
+donne F=0. Toute conique exige donc ∏u_ev_e=1.
+Or le rôle B est entre les deux sommets sur un nombre
+pair de côtés, et la marque du rôle visible manquant
+est entre les sommets sur exactement un côté sur trois.
+Le produit est strictement négatif. Avec birapport
+commun, le même résultat suit sans ordre global de
+∏u_ev_e=−(∏u_e)²<0. Ces six points déterminent donc une
+matrice d'évaluation inversible pour les quadratiques.
+
+2. Défaut positif des sphères parallèles simples
+
+On suppose ici un relèvement affine exact des vraies
+porteuses dans R×R^d. Les trois rôles visibles résident
+aux temps distincts t_A<t_C<t_D; aucune condition sur
+le temps du rôle B. Écrire a,c,d pour les coordonnées
+spatiales du triangle, et q_A,q_C,q_D pour celles des
+marques supplémentaires sur CD, DA, AC respectivement.
+Avec λ=(t_C−t_A)/(t_D−t_A), poser
+e=c−[(1−λ)a+λd]. L'interpolation des porteuses donne
+
+  q_A=a+e/(1−λ),   q_C=c−e,   q_D=d+e/λ.
+
+Le développement des carrés, en notant
+Δ_X=||q_X||²−||x||², donne exactement
+
+  (1−λ)² Δ_A + Δ_C + λ² Δ_D = ||e||².
+
+Le même développement vaut pour tout produit scalaire
+et après soustraction d'un centre affine en temps.
+Ainsi un relèvement dont chaque rôle visible occupe une
+sphère par temps, aux centres appartenant à une même
+droite non parallèle aux couches, ne peut contenir un
+triangle non collinéaire. Dans ce cas Δ_X=0 simultanément
+après soustraction de la droite des centres, donc e=0.
+Dans un relèvement à coquilles de largeur ε en norme
+carrée, ||e||²≤ε[(1−λ)²+1+λ²]. Cette identité détecte le
+défaut avec les trois vraies quatrièmes marques et aucune
+sélection de listes. Elle n'établit pas ce type de
+relèvement à partir d'un simple comptage de triangles.
+
+3. Construction d'un test réel quasi cubique
+
+Il existe des ensembles plans à n marques et sans cinq
+alignées ayant n^{3−o(1)} triangles de Ménélaüs
+déséquilibrés, avec les trois vraies quatrièmes marques,
+quatre rôles séparés dans deux coordonnées et un même
+birapport ordonné sur toutes les porteuses désignées.
+Pour chaque degré fixe D, leur projection peut être
+choisie telle que chaque courbe de degré ≤D ne porte
+que n^{o(1)} marques. Le défaut de Ménélaüs peut être
+pris constant, avec produit cyclique 728/713.
+
+Former d'abord des triangles équilatéraux dans le réseau.
+Soient s un entier croissant, R=2^s, d=3s. Ranger les
+triples ordonnés de vecteurs deux à deux distincts
+(x,y,z)∈([-R,R]^s∩Z^s)^3 selon les trois normes carrées
+et les trois produits scalaires mutuels. Il existe au
+plus (2sR²+1)^6 bacs. Un bac T possède au moins
+R^{3s−O(1)} triples. Pour trois éléments arbitraires
+t_j=(x_j,y_j,z_j) de ce bac, prendre
+
+  a=(x_1,y_2,z_3),
+  c=(y_1,z_2,x_3),
+  d'=(z_1,x_2,y_3).
+
+Les trois vecteurs a,c,d' ont même norme carrée ρ;
+leurs trois produits scalaires sont égaux. Puisque les
+vecteurs distincts, ils sont équilatéraux de côté ℓ>0.
+Les valeurs ρ,ℓ ne dépendent que du bac. Les trois blocs
+sont récupérables, donc on obtient au moins
+|T|³≥R^{3d−O(1)} triples ordonnés distincts.
+
+Ajouter le temps t, égal à 0,1,2 pour a,c,d' respective-
+ment. Pour le côté de temps t_i,t_j, les marques à
+temps t se construisent par interpolation affine,
+avec paramètre k=(t−t_i)/(t_j−t_i). Leur norme spatiale
+carrée vaut ρ+ℓ²k(k−1). Sur chacun des trois côtés, le
+pivot B et la quatrième marque Q ont les temps suivants.
+
+  côté    t_i,t_j    temps B    temps Q   rôle Q
+  AC      0,1         31/10      124/61    D
+  AD      0,2         16/5       16/17     C
+  CD      1,2         33/10       6/29     A
+
+Ces paramètres donnent exactement B=∞, A=0, C=1,
+D=4 après normalisation sur chaque côté. Par exemple
+sur AD, le paramètre affine local de B est s'=8/5 et
+celui de Q_C vaut s'/(4s'−3)=8/17; sur CD, les paramètres
+de B,Q_A sont r'=23/10, −r'/(3r'−4)=−23/29; sur AC,
+ils sont s''=31/10, 4s''/(s''+3)=124/61. Les trois
+gains des B dans l'ordre AC, CD, DA sont respectivement
+21/31, 13/23, 8/3. Leur produit est 728/713, donc
+les trois pivots ne sont pas collinéaires. Les neuf
+temps sont distincts et les rôles séparés A<C<D<B.
+Les paramètres et le défaut sont indépendants de s.
+
+Pour définir l'ensemble source, prendre chaque couche
+de temps de ces neuf types à sa norme carrée fixée et
+avec coordonnées dans un réseau M⁻¹Z^d de maille fixe
+contenant les marques désignées. Il suffit de choisir
+M un multiple des dénominateurs des paramètres affines
+de toutes les marques. Restreindre la norme sup à K_0 R,
+où K_0 est une constante fixe assez grande pour
+contenir les complétions de tous les triangles. Les
+temps aux sommets ont les profils normalisés (0,0),
+(1,0), (2,0). Les six profils de côté, de la forme
+(t,(norme²−ρ)/ℓ²), sont
+
+  (31/10,651/100), (124/61,7812/3721),
+  (16/5,24/25), (16/17,−72/289),
+  (33/10,299/100), (6/29,1196/841).
+
+Ces neuf profils n'ont jamais cinq points sur le
+graphe d'un quadratique. Le script exact
+menelaus-profile-13.mjs vérifie les 126 quintuplets
+par interpolation sur leurs trois premiers profils.
+Il vérifie aussi les trois birapports et le gain 728/713.
+Argument d'existence indépendant de ce calcul. Sur
+chaque côté e=i,j, on peut faire varier le temps du
+pivot près de 3 et imposer le temps de q_e par le
+birapport, une fonction homographique non constante.
+Pour chaque choix de cinq profils, choisir un côté e
+représenté par l'un de ses profils variables. Il y a au
+moins trois profils choisis indépendants du paramètre
+de ce côté. Au moins l'un n'appartient pas génériquement
+au quadratique f_e(t)=(t−t_i)(t−t_j)/(t_j−t_i)²,
+puisqu'au plus deux sont ses sommets et que les f_e des
+trois côtés sont distincts. Fixer trois de ces profils
+incluant cet intrus. Leur interpolant diffère de f_e.
+Une des marques de e glisse sur f_e, donc elle évite
+génériquement cet interpolant. Cela montre que chaque
+interdit à cinq est une vraie condition algébrique.
+
+Toute droite dans une seule couche touche sa sphère
+en au plus deux points. Toute droite transversale a pour
+coordonnée spatiale une fonction affine du temps. Sa
+norme carrée est un quadratique, donc elle ne rencontre
+pas cinq couches aux normes prescrites. L'ensemble
+source est ainsi sans cinq. Une projection affine plane
+générique conserve injectivité et non-collinearités de
+triples, et donc absence de cinq et défaut de Ménélaüs.
+Choisir ses deux coordonnées proches du temps sur
+l'ensemble fini préserve les quatre bandes dans les
+deux axes. Le birapport ordonné est préservé. Pour
+chaque triangle désigné ses trois côtés portent leur
+quadruplet entier et ne peuvent porter aucune marque
+supplémentaire. Le total n est au plus (O(R))^d et
+au moins |T|. Les |T|³ triangles donnent donc
+n^{3−o(1)} triangles et n^{2−o(1)} vraies porteuses,
+puisqu'une paire visible est sur au plus n triangles.
+
+Concentration sur une courbe fixe. Pour K=binom(D+2,2),
+une projection générique peut assurer que les images
+de tous les K-uplets affinement indépendants dans la
+source sont unisolventes pour les polynômes de degré
+≤D. En effet un K-uplet affinement indépendant admet
+une projection affine envoyant ses marques sur K
+positions planes prescrites, et des positions
+unisolventes existent par indépendance des monômes.
+L'interdit pour chaque K-uplet est donc un déterminant
+polynomial non identiquement nul. Il y a un nombre
+fini d'interdits, compatibles avec les bandes qui
+imposent une condition ouverte. Le préimage des
+marques sur toute courbe de degré ≤D est contenu
+dans un plat affine de dimension k≤K−2. Pour k≥1,
+choisir k coordonnées injectives sur le plat puis
+fixer k−1 de ces coordonnées. Chaque fibre donne au
+plus quatre marques par absence de cinq collinéaires.
+Il y en a ainsi O_D(R^{K−3}) sur chaque courbe
+(un seul point pour k=0). Comme log n=Θ(s²), cette
+quantité est n^{o(1)} à degré fixé. On peut choisir une
+seule projection pour tous les degrés D jusqu'à un
+seuil D(s)→∞ lent, par exemple floor(s^{1/5}).
+
+4. Les quatre choix de pivot simultanément
+
+On peut obtenir n^{3−o(1)} triangles déséquilibrés pour
+chacun des quatre choix de rôle pivot. Former quatre
+copies avec les trois temps mobiles B rationnels assez
+proches de 3 (le choix générique précédent s'applique
+dans tout voisinage de 3). Renommer les rôles de ces
+copies par les quatre doubles transpositions du groupe
+de Klein, identité incluse. Elles préservent le
+birapport ordonné et réalisent toutes les images du
+rôle pivot B. Sur les temps modèles 0,1,2,3, ces
+permutations sont induites par les homographies
+
+  x,   3−x,   (x−1)/(2x/3−1),   (x−2)/(2x/3−1).
+
+Elles sont définies près de ces quatre temps et
+réalignent les bandes des copies après renommage.
+Explicitement, pour f(x)=(ax+b)/(cx+d), utiliser la
+projectivité plane x'=f(x), y'=f(x)+(y−x)/(cx+d).
+Les coordonnées sources sont assez proches du temps
+pour que x',y' soient proches du temps modèle du rôle
+renommé. Une petite translation générique indépendante
+de chaque copie évite tout triplet mixte et conserve
+les bandes, les incidences et les birapports internes.
+La réunion est sans cinq et a n^{3−o(1)} triangles
+déséquilibrés pour chaque rôle pivot. La borne de
+concentration se conserve car une projectivité plane
+préserve le degré des courbes projectives et qu'il y
+a quatre copies seulement.
+
+5. Portée au seuil fixe
+
+Le témoin vérifie la branche de Ménélaüs avec couleur
+ordonnée, vrai quatrième point, défaut constant et
+birapport constant, à la précision des exposants.
+Une preuve d'extraction à partir de cette branche doit
+distinguer la densité fixe n³ de n^{3−o(1)}. En
+particulier, une économie de puissance uniforme pour
+les triangles déséquilibrés, ou une extraction de
+taille n^c sur une courbe de degré borné à partir d'un
+tel seuil presque cubique, serait contredite. La
+contrainte des six évaluations et l'identité du défaut
+ne fournissent encore aucun passage de densité fixe
+vers une grande famille effectivement reliftée sur
+une sphère par couche.
+
+Source primaire du cadre sphérique et de la projection
+générique, dans une construction différente.
+https://arxiv.org/abs/1107.0327 (Solymosi–Stojaković, §2.1).

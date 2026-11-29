@@ -1,0 +1,3 @@
+'Erdos101BalancedTriangles.pivotDeterminant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos101BalancedTriangles.pivotDeterminant_eq_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos101BalancedTriangles.sameHeight_iff_balance' depends on axioms: [propext, Classical.choice, Quot.sound]

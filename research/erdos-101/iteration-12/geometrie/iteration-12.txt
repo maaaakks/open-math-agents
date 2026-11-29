@@ -1,0 +1,208 @@
+Erdős 101 — itération 12 — ombres en norme de coupe et chemins
+
+1. Deux graphes saturés disjoints, arbitrairement proches en coupe
+
+Soient quatre rôles A,B,C,D de taille ≤n, dans un dessin réel
+sans cinq collinéaires. Choisir une famille E de m porteuses
+quadruples avec une marque par rôle. Pour parler de saturation,
+prendre E comme la totalité de ces porteuses. Les arguments
+restent vrais pour une sous-famille E₀ de porteuses désignées.
+Dans chacune des ombres de paires entre les trois rôles visibles
+A,B,D, un c∈C donne un couplage : les arêtes qui ont ce c comme
+quatrième marque sont disjointes en sommets dans cette ombre,
+car une paire (c, autre marque) détermine sa vraie porteuse.
+Les couplages pour différents c sont disjoints en arêtes dans
+chaque ombre, car la paire visible identifie c.
+
+Attribuer à chaque c un signe indépendant. Les deux dessins
+obtenus gardent tous les rôles visibles et respectivement les
+marques C de signe − ou +. Ils héritent de l'interdit de cinq.
+Dans chaque ombre de paires, soit M la matrice 0–1 originale,
+M_± les matrices de ces deux dessins, et M_c la matrice du
+couplage associé à c. Pour E saturé elles sont les vraies ombres
+saturées, puisque supprimer des C ne peut pas ajouter une
+porteuse. On a M_++M_−=M, avec supports disjoints, et
+
+  S = M_+−M_− = Σ_c ε_c M_c.
+
+La norme de coupe est ici NON NORMALISÉE,
+||S||_□ = max_{X,Y}|Σ_{x∈X,y∈Y} S_{xy}|. Noter Δ le degré maximal
+de l'ombre originale (Δ≤n). On peut choisir les signes de façon
+simultanée dans les trois ombres pour avoir
+
+  ||M_±−M/2||_□ = O(n√(Δ log n)).                         (1)
+
+Preuve élémentaire. Dilater S en une matrice symétrique
+H= [[0,S],[Sᵀ,0]]; ||H||_op=||S||_op. Son graphe biparti a
+une arête signée par ε_c et chaque couleur c est un couplage.
+Pour q≥1, développer E trace(H^(2q)) en marches fermées de
+longueur 2q. L'espérance d'un produit de signes est 0 sauf
+si chaque couleur intervient un nombre pair de fois, auquel
+cas elle vaut 1. Pour compter ces marches, choisir une
+partition des 2q positions en q paires de mêmes couleurs,
+ce qui surcompte (au plus (2q)^q choix), le sommet de départ
+(au plus 2n), puis au premier pas de chaque paire une couleur
+incidente (au plus Δ choix). La seconde position de la paire
+est déterminée quand on l'atteint : la couleur est connue,
+et elle détermine au plus une arête au sommet courant par
+propriété de couplage. D'où
+
+  E ||S||_op^(2q) ≤ E trace(H^(2q)) ≤ 2n(2qΔ)^q.
+
+Avec q=ceil(log n), Markov donne ||S||_op=O(√(Δ log n))
+avec probabilité tendant vers 1. On a
+|1_Xᵀ S 1_Y| ≤√(|X||Y|)||S||_op ≤n||S||_op, ce qui donne
+(1) puisque M_±−M/2=±S/2. Une union sur les trois ombres ne
+change rien. Cette preuve n'utilise pas d'hypothèse spectrale
+sur le graphe initial.
+
+Lorsque m=n^{2−o(1)}, l'erreur de (1) est o(m), même avec
+Δ=n. Les deux ombres M_+,M_− sont disjointes et chacune
+de taille (1/2+o(1))m, mais elles sont à distance de coupe
+o(m) l'une de l'autre. En particulier, le passage de la
+paire de graphes (M_+,M_+) à (M_+,M_−) est négligeable
+en coupe à l'échelle pertinente, tandis que leur nombre
+d'arêtes communes passe de Θ(m) à 0. Une méthode qui
+représente seulement la géométrie des ombres par des poids
+de coupe ne peut donc déterminer quelle marque cachée
+certifie une paire, ni garantir des coïncidences exactes
+d'arêtes après superposition de relations. Le test tient
+sur les vraies familles Solymosi–Stojaković de l'itération 11,
+après séparation des rôles et en conservant une fraction constante
+sur les porteuses de birapport fixé (appliquer le même
+comptage de marches à la sous-famille désignée). Il ne
+réfute pas une méthode qui transporte les labels en plus.
+
+2. Triangles mixtes à densité fixe et absence de triple marqué
+
+Colorer les trois ombres entre A,B,D par les deux signes du
+caché C. À densité fixe m≥δn², le triangle-removal appliqué
+aux ombres non colorées donne T≥τ(δ)n³ triangles. En effet
+les m vrais quadruples donnent m triangles disjoints en
+arêtes, donc détruire tous les triangles demande au moins
+m suppressions. Pour n grand, chaque motif de trois signes
+sur les ombres a T/8+o(n³) triangles. Preuve : remplacer
+successivement chaque matrice de signe par M/2. La variation
+du nombre pondéré de triangles est au plus n fois l'erreur
+de coupe de cette matrice : à troisième sommet fixé, les
+deux autres poids sont deux fonctions [0,1] séparées en
+x et y. Ils peuvent être écrits comme intégrales d'indicatrices,
+et la variation est bornée par la norme de coupe. Puis
+sommer sur le troisième rôle.
+
+Pour tout motif non constant cela donne Ω(n³) triangles
+MIXTES dans les ombres, mais aucun n'est la projection d'une
+vraie porteuse : le vrai c serait identique sur ses trois
+paires et donc de même signe. C'est une obstruction au
+passage de la régularité de coupe des ombres à une propagation
+de Chasles ou à une extraction de listes par compatibilité
+de leurs seuls voisins pair par pair. Elle est conditionnelle
+à densité fixe, comme le point de départ. À m=n^{2−o(1)},
+le §1 reste inconditionnel dans les exemples disponibles;
+on ne peut pas conclure ici T≫n^{5/2}√log n via un simple
+triangle-removal quantitatif, donc on ne promet pas la
+même abondance mixte à cette échelle.
+
+3. Le quatrième rôle sur un chemin de deux étoiles
+
+Prendre la carte u,v de deux pivots b,b' envoyés à l'infini
+comme dans l'itération 9. Les porteurs de b ont u constant,
+ceux de b' v constant. Sur les points visibles A,C,D d'une
+porteuse, dire que λ est son paramètre si D=(1−λ)A+λ C dans
+la variable affine de la porteuse; cela correspond au
+birapport ordonné avec B à l'infini. Ici 0<λ<1 et D est
+l'intermédiaire. Comme dans l'itération 9, on suppose un
+ordre fixé des quatre rôles dans la carte originale, ou
+directement la monotonie des chemins alternés dans u,v.
+
+Première contrainte, sans fixer le birapport. Prendre le
+graphe des deux couplages sur les rôles extrêmes A,C dans
+la carte u,v. Chaque composante est un chemin (itération 9).
+Au long du chemin les coordonnées u,v sont monotones, de
+sens cohérents après orientation, et changent strictement
+au pas où elles ne sont pas conservées. Tracer les segments
+entre A et C de chaque arête; ils forment un escalier
+horizontal-vertical, dont les intérieurs de segments sont
+disjoints à l'intérieur d'une même composante. En effet un
+segment vertical a son intervalle v entre deux niveaux
+consécutifs de segments horizontaux du chemin (ou en bout
+de chemin), et de façon symétrique pour u. Une marque D
+commune aux deux étoiles est le point intérieur d'un
+segment de chaque type. Elle peut donc relier seulement
+deux composantes A–C DISTINCTES. Il n'y a pas de stratégie
+qui complète un seul chemin sur les extrêmes en retrouvant
+des marques D identiques sur ses deux types d'arêtes.
+
+Deuxième contrainte, avec rapports complémentaires. Prendre
+un chemin sur A et D, indexé
+
+  A_1,D_1,A_2,D_2,…,A_5,D_5,A_6,
+
+où b porte A_i,D_i et b' porte D_i,A_(i+1), i=1,…,5.
+Écrire D_i=(u_i,v_i), A_i=(u_i,v_(i−1)) (avec v_0 défini
+par A_1), et u_6 défini par A_6. Sur les cinq lignes de b
+supposer le paramètre constant α; sur celles de b', β.
+Nommer C_i la marque du rayon b portant D_i et C'_i celle
+du rayon b' portant D_i. La condition de « décalage d'un
+pas » est C_i=C'_(i+1) pour i=1,2,3,4. Elle compare quatre
+vraies marques, aucun point auxiliaire.
+
+Les deux coordonnées donnent, avec Δu_j=u_j−u_(j−1), etc.,
+
+  v_(i+1) = v_i + [(1−α)/α] Δv_i,
+  u_i = u_(i+1) − [(1−β)/β] Δu_(i+2).
+
+Si α+β=1, les incréments de u et v sont gouvernés par le
+même multiplicateur s=(1−α)/α. Les vecteurs successifs
+(Δu_j,Δv_j) pour j=2,3,4,5 sont multiples l'un de l'autre,
+donc D_1,…,D_5 sont collinéaires. Ces marques sont distinctes
+et les projectivités conservent cet alignement. Le motif
+est donc interdit dans un vrai no-five dès QUATRE liens
+consécutifs à rapports complémentaires, en particulier
+pour le rapport harmonique aux deux pivots. Trois liens
+n'impliquent de la même façon que quatre marques D alignées.
+
+Test exact de la complémentarité. Dans la carte des deux
+pivots infinis, avec q,r>1 algébriquement indépendants,
+prendre aussi longtemps que voulu
+
+  A_i=(q^i,r^(i−1)), D_i=(q^i,r^i), C_i=(q^i,r^(i+1)).
+
+Chaque ligne u=q^i porte ses trois marques et le pivot b.
+Chaque ligne v=r^i intérieure porte C_(i−1), D_i, A_(i+1)
+et b'. Les décalages C_i=C'_(i+1) sont tous vrais. Vérifier
+que leurs paramètres sont α=1/(1+r), β=q/(1+q), non
+complémentaires. Aucune autre ligne ne porte trois marques
+finies : si trois couples (q^i,r^j) ont des i distincts
+et des j distincts, leur déterminant comporte six monômes
+tous distincts, donc est non nul. Si des indices se
+répètent dans une coordonnée, deux points imposent la
+ligne horizontale ou verticale. Ajouter les pivots infinis
+conserve l'interdit de cinq. Une projectivité rend tous
+les points finis. On peut aussi obtenir des bandes : pour
+une longueur finie prescrite, prendre q,r près de 2 et
+r/q assez près de 1 pour que tous les (r/q)^i soient dans
+[0.9,1.1]. Dans la carte x=1.5u/(1.5u−v), les rapports
+v/u des A,D,C sont respectivement proches de 1/2,1,2,
+et les rôles sont strictement séparés dans l'ordre
+C,B,A,D, les pivots ayant abscisses 0 et 1. Prendre une
+seconde coordonnée affine générique assez proche de x
+donne également des bandes y. Ce témoin n'a que deux
+pivots et O(n) porteuses; il est un test local précis.
+
+Seuil de densité. Le motif à quatre liens ci-dessus emploie
+10 quadruples, avec deux pivots, 6 marques A, 5 marques D
+et au plus 6 marques C après les quatre identifications.
+Dans le 4-hypergraphe aléatoire linéarisé de l'itération 8,
+avant même la linéarisation, il y a O(m^19) témoins sur
+m sommets par rôle; chacun exige 10 arêtes distinctes de
+probabilité (η/m²)^10. L'espérance est O(m^−1). Donc ce
+motif est absent avec haute probabilité dans un modèle
+abstrait à densité fixe. Le nouvel interdit géométrique
+est plus précis que l'acyclicité, mais ne permet pas seul
+d'extraire une courbe à partir d'une densité hypothétique.
+
+Sources primaires
+
+https://arxiv.org/abs/1006.1300 (Fox, graph removal).
+https://arxiv.org/abs/1107.0327 (Solymosi–Stojaković).

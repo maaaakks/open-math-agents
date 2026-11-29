@@ -1,0 +1,3 @@
+'Erdos101ConicResearch.conic_secant_relation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos101ConicResearch.centerMatrix_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos101ConicResearch.trace_family_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,189 @@
+Erdős 101 — relèvement à partir des triangles de l’ombre
+
+Énoncé au seuil fixe
+
+Soient A,C,D et B quatre rôles de taille au plus n,
+disjoints dans une configuration réelle sans cinq
+points alignés. On désigne au moins δn² vraies droites
+à quatre marques, une dans chaque rôle. On appelle
+B le rôle des pivots. Dans le graphe triparti sur
+A,C,D, conserver l’arête xy si une porteuse désignée
+contient x et y. L’arête a un pivot unique b, et son
+rapport orienté g_xy est le scalaire non nul tel que
+
+  y−b = g_xy (x−b).
+
+Le rapport inverse est g_yx=g_xy⁻¹. Un triangle de
+l’ombre est équilibré quand le produit de ses trois
+rapports, pris dans l’ordre cyclique, vaut un.
+
+Pour tout δ>0, il existe ε,η>0 tels que l’une des
+deux conclusions suivantes vaut, pour n assez grand.
+
+• L’ombre contient au moins ε n³ triangles déséquilibrés.
+• Au moins η n² droites originales se relèvent avec
+  leurs quatre marques dans P³(R), avec B à l’infini
+  et A,C,D affines, en projetant sur les marques
+  originales depuis un seul centre. Le relèvement
+  garde l’interdit de cinq alignés.
+
+Cette réduction ne demande aucune sélection de
+k-listes. Elle produit le modèle spatial à quatre
+marques de l’itération 9 dans sa deuxième branche,
+avec une seule vue exigée.
+
+Interprétation géométrique
+
+Chaque vraie porteuse donne un triangle équilibré
+dans l’ombre, car les trois rapports mesurent la
+position depuis le même pivot. Pour un triangle
+dont les sommets a,c,d sont non collinéaires,
+écrire A,C,D pour leurs vecteurs homogènes (x,y,1).
+Le pivot de ac est proportionnel à C−uA, celui de
+cd à D−vC et celui de da à A−wD, où u,v,w sont
+les rapports des arêtes. La proportionnalité suit
+de C=(1−u)B_ac+uA, avec u≠1 puisque a≠c.
+Le déterminant des trois vecteurs de pivots vaut
+
+  det(C−uA,D−vC,A−wD) = (1−uvw)det(A,C,D).
+
+Ainsi le triangle est équilibré exactement quand
+ses trois pivots sont collinéaires. C’est la forme
+signée de Ménélaüs. Si a,c,d sont collinéaires, leurs
+trois arêtes proviennent forcément de la même vraie
+porteuse. Le motif de la première conclusion
+consiste donc en trois marques formant un triangle
+et trois pivots, un sur chaque côté, eux-mêmes
+non alignés. Les trois côtés ont chacun leur
+quatrième marque certifiée.
+
+BalancedTriangles.lean vérifie le déterminant
+et l’équivalence des produits. Avec des rôles
+ordonnés dans des bandes, les signes des rapports
+ne posent aucune obstruction supplémentaire :
+le produit est toujours positif, puisqu’un
+tour traverse un nombre pair de fois la bande B.
+Le critère reste valide sans bandes.
+
+Sélection d’une ancre
+
+Pour x>0, soit Λ(x)>0 une constante du lemme
+de retrait des triangles dans la convention
+suivante : un graphe sur au plus 3n sommets
+contenant au moins xn² triangles disjoints en
+arêtes contient au moins Λ(x)n³ triangles.
+
+Poser α=Λ(δ)/2 et ε=min(α,Λ(α)/2).
+Supposer qu’il y a moins de εn³ triangles
+déséquilibrés dans l’ombre. Les vrais triangles
+sont disjoints en arêtes par unicité des paires,
+donc au moins αn³ triangles de l’ombre sont
+équilibrés. Il existe une ancre a₀∈A située
+dans au moins αn² triangles équilibrés, avec des
+paires (c,d) distinctes. Garder la vraie porteuse
+qui contient chaque paire (c,d) ainsi obtenue.
+On garde au moins αn² vraies porteuses, chacune
+avec une troisième marque a qui peut différer
+de a₀.
+
+Attribuer une hauteur non nulle h_c=g_(a₀c)
+à chaque C retenu, et h_d=g_(a₀d) à chaque D.
+Les triangles équilibrés qui définissent cette
+sélection assurent g_cd=h_d/h_c sur toutes
+les porteuses gardées. Pour une telle porteuse
+e de marques (a,c,d), sa hauteur candidate en
+a est
+
+  h_a(e)=h_c/g_ac=h_d/g_ad.
+
+La deuxième égalité tient à l’équilibre du
+triangle vrai. Une marque a peut avoir plusieurs
+hauteurs candidates selon l’incidence choisie.
+
+La masse modale du troisième rôle
+
+Reprendre l’ombre des seules porteuses gardées.
+Elle contient au moins Λ(α)n³ triangles par
+retrait, donc au moins Λ(α)n³/2 triangles
+équilibrés. Soit m_(a,t) le nombre de vraies
+porteuses gardées en a avec hauteur candidate t.
+À a fixé, les partenaires C sont injectifs
+sur ces porteuses, ainsi que les partenaires D.
+Pour tout triangle (a,c,d) de cette ombre,
+la paire c,d respecte les hauteurs fixées.
+Le triangle est équilibré si et seulement si la
+hauteur en a proposée par sa porteuse a–c
+coïncide avec celle proposée par sa porteuse
+a–d. L’équivalence scalaire est aussi vérifiée
+en Lean.
+
+Il y a donc au plus Σ_t m_(a,t)² triangles
+équilibrés à travers a. Comme Σ_t m_(a,t)≤n,
+le total est au plus n Σ_a max_t m_(a,t).
+Donner à chaque a sa hauteur modale et
+conserver les porteuses qui la réalisent.
+Le nombre conservé est au moins Λ(α)n²/2.
+
+Construction et vérification du relèvement
+
+Attribuer hauteur zéro à B. Pour un point p
+faire le relèvement projectif [P_p:h_p],
+où P_p est son vecteur homogène plan (x_p,y_p,1).
+Sur une porteuse retenue avec pivot b, la
+relation h_y=g_xy h_x donne
+
+  [P_y,h_y]=(1−g_xy)[P_b,0]+g_xy[P_x,h_x]
+
+comme identité de vecteurs homogènes, avant
+passage aux classes projectives. Les quatre
+points relevés sont donc distincts et sur une
+droite. Dans la carte de dernière coordonnée
+non nulle, chaque marque finie est P_p/h_p,
+et le pivot est la direction [P_b]. La projection
+centrale qui oublie la dernière coordonnée
+est définie et injective sur l’ensemble des
+marques choisies. Cinq points relevés alignés
+donneraient cinq marques originales alignées,
+ce qui est interdit.
+
+Application au problème H1
+
+Pour une famille de droites à quatre points
+avec trois marques dans U, choisir pour chaque
+droite les trois marques U, affecter par exemple
+A,C,B à ces trois marques, et D à la quatrième.
+Un coloriage indépendant des points avec quatre
+couleurs conserve en espérance une fraction
+4⁻⁴ des droites avec ces rôles. Restreindre A,C,B
+à U. La réduction s’applique ainsi au contexte
+de H1, avec les trois rôles résiduels préservés.
+
+Une conséquence directe concerne une palette
+de birapports par marque d’un rôle fini. Si les
+droites sélectionnées ont une palette globale
+bornée, ou K(n) birapports par marque de ce
+rôle avec K(n)=o(exp(c(log n)^(1/5))), le
+cas relevé ne peut pas arriver à densité fixe.
+Le birapport devient le rapport affine des
+trois marques finies lorsque B est à l’infini.
+L’obstruction aux palettes de l’itération 7
+s’applique alors à l’ensemble des points
+relevés, qui est sans cinq alignés. La
+conséquence dans le plan est qu’il doit y
+avoir Ω(n³) triangles de Ménélaüs déséquilibrés.
+Elle ne prouve pas encore qu’une courbe
+concentre Ω(n) marques de U.
+
+Vérifications
+
+Le script balanced-triangles-12.mjs contrôle
+deux triangles de vraies porteuses, l’un
+équilibré et l’autre déséquilibré, sans cinq
+alignés, et vérifie le compte modal dans
+deux graphes finis de rapports. Les lemmes
+Lean et leurs axiomes sont joints. Le retrait
+des triangles et la construction globale
+sont démontrés sur papier.
+
+Source primaire du retrait des triangles
+https://arxiv.org/abs/1006.1300

@@ -1,0 +1,363 @@
+Erdős 101 — gel d'ancres et variation des défauts
+
+1. Geler des ancres en gardant deux variables denses
+
+On part de τn³ triangles déséquilibrés dans l'ombre de
+quatre rôles A,B,C,D, avec B le rôle pivot, et n une
+borne commune sur les cardinaux. Dans un triangle de
+sommets a,c,d, noter b le pivot de son vrai côté CD.
+Par unicité de la vraie porteuse d'une paire, b,c
+fixent d=d_b(c). L'énoncé « a,c,d_b(c) est un triangle
+déséquilibré » définit donc une relation H(a,b,c)
+à au moins τn³ triplets distincts, avec vraies
+quatrièmes marques sur les trois côtés.
+
+Pour tout k fixé, on peut choisir des ancres c₁,…,c_k
+sans trois alignées et conserver ≥κ(τ,k)n² paires
+(a,b) pour lesquelles tous les H(a,b,c_i) valent.
+En effet, au moins τn²/2 couples (a,b) ont une fibre
+en C de taille ≥τn/2. Chaque telle fibre contient
+au moins (τn/4)^k/k! choix de k ancres pour n assez
+grand. Le plafond de quatre points par droite limite
+à O(n²) le nombre de triples d'ancres collinéaires,
+donc à O_k(n^{k−1}) les choix de k ancres interdits
+par cette condition sur une fibre. Retirer ceux-ci,
+sommer sur les couples, puis diviser par binom(n,k)
+donne la borne avec κ=(τ/4)^{k+1}.
+
+Dans ce tableau partiellement défini, d_i(b) et la
+marque A du rayon bc_i dépendent seulement de b. Le
+pivot et la marque D de ac_i dépendent seulement de a.
+En revanche, les deux marques restantes de la vraie
+porteuse a d_i(b) dépendent potentiellement de (a,b).
+Ces dernières incidences restent à exploiter. Aucune
+coïncidence d'un pivot entre deux cellules n'est
+implicitement exigée par le gel des ancres.
+
+On peut aussi geler le pivot b d'abord. Il existe b
+avec au moins τn² couples (a,c) de cette relation.
+Le même comptage fixe k rayons bc_i d_i avec au moins
+κ(τ,k)n marques a fermant chacune les k triangles.
+Le résultat suivant teste exactement la portée de
+cette fibre à pivot gelé.
+
+2. Fibre à pivot gelé avec défaut constant et sans courbe
+
+Pour chaque k,D fixés, il existe des ensembles réels
+arbitrairement grands, avec quatre rôles ordonnés en
+x et y, sans cinq points alignés, avec un pivot central
+fixé b et k rayons bc_i d_i tels que Ω_k(n) marques
+a donnent simultanément les k triangles déséquilibrés.
+Tous leurs vrais côtés ont le birapport ordonné
+normalisé B=∞, A=0, C=1, D=4. Tous les triangles
+ont le même défaut θ≠1. Toute courbe non nulle de
+degré ≤D contient au plus (4k+1)(binom(D+2,2)−1)+3k+1
+marques. Les constantes de la fibre ne donnent pas
+une famille à densité cubique.
+
+Construction. Prendre b=(3,0), k rayons distincts
+passant par b, et c_i,d_i génériques sur le rayon i
+avec abscisses proches de 1,2. Y placer a_i près de
+l'abscisse 0 par la normalisation de birapport
+ci-dessus. Ces choix sont possibles par continuité
+près du modèle d'abscisses 0,1,2,3. Les marques
+squelettes autres que b sont portées par un seul
+de ces k rayons. Chaque marque non pivot varie
+non trivialement sur son rayon quand on fait
+varier les deux positions de c_i,d_i.
+
+Pour chaque nouveau a en position générique dans
+un petit ouvert d'abscisses proches de 0, attacher
+deux porteuses à chaque i. Sur ac_i muni de la
+coordonnée affine a=0,c_i=1, prendre le pivot en
+s≈3 et la marque du rôle D en 4s/(s+3). Noter
+
+  v_i = gain(c_i→d_i depuis b),      u=(s−1)/s.
+
+Sur ad_i muni de la coordonnée affine a=0,d_i=1,
+prendre le pivot en r=θ/(θ−uv_i) et la marque du
+rôle C en r/(4r−3). Alors le gain de d_i vers a
+depuis ce pivot est r/(r−1), et le produit cyclique
+est exactement uv_i r/(r−1)=θ. Fixer θ rationnel
+différent de 1 et suffisamment proche de 1, puis
+prendre les s proches de 3, indépendants pour tous
+les couples (a,i). Puisque v_i≈1/2, r≈3/2.
+Les quatre rôles restent séparés en abscisse, et
+une seconde coordonnée proche de x sépare les
+mêmes rôles en ordonnée. Les deux formules de
+quatrième marque sont celles du birapport 4
+établies dans l'itération 13 par normalisation.
+
+Justification du plafond. Par généricité, cinq
+points du squelette ne s'alignent pas. Pour un
+quintuplet qui ne tient pas sur un seul rayon,
+on peut faire varier une marque de rayon i
+tandis que deux points hors de ce rayon sont
+fixés. Un seul rayon, lui, ne compte que quatre
+marques. Choisir les a génériquement de telle
+sorte que leurs lignes d'attache (a,c_i),(a,d_i)
+soient distinctes, et qu'aucune ne contienne une
+marque du squelette ou un autre a au-delà de
+ses extrémités désignées. On peut imposer cela
+par un nombre fini d'inégalités de déterminants,
+ainsi que l'interdit de cinq parmi les points
+fixés (squelette et a).
+
+Un bloc (a,i) crée quatre marques mobiles,
+deux sur chacune des deux lignes d'attache;
+aucun triple de ces quatre ne s'aligne. Chaque
+marque varie non constamment avec le paramètre s
+de son bloc. Si un quintuplet contient une marque
+mobile, on peut donc supposer qu'il en contient
+au plus deux de tout bloc et choisir un bloc
+représenté. Garder deux marques hors de ce bloc
+fixes et varier son s. Une collinéarité identique
+imposerait la ligne d'attache de la marque mobile
+choisie. Sur cette ligne, seuls ses deux points
+fixes désignés et ses deux points mobiles propres
+sont présents identiquement : toute autre marque
+mobile appartient à une ligne distincte et varie
+avec un paramètre indépendant, ou appartient à
+l'autre ligne du même bloc. Ainsi, pour chaque
+quintuplet l'alignement est un interdit algébrique
+propre. Un choix générique ou rationnel dans les
+ouverts vérifie simultanément tous les interdits.
+
+Justification de l'absence de grande courbe. Un
+paquet indexé par a contient ce point et les 4k
+marques qu'il engendre. Pour s fixé, chaque marque
+du paquet a une image plane ouverte quand a varie :
+c'est une combinaison affine de a et d'un ancrage,
+avec coefficient de a non nul. Noter K=binom(D+2,2).
+Choisir une marque dans chacun de K paquets distincts.
+Les images peuvent varier indépendamment dans K
+ouverts du plan, donc leur déterminant d'évaluation
+des polynômes de degré ≤D n'est pas identiquement
+nul. On peut donc rendre tous ces K-uplets
+unisolvents simultanément. Une courbe de degré ≤D
+ne rencontre que K−1 paquets au plus, plus les
+3k+1 points du squelette. Avec m paquets, l'ensemble
+a (4k+1)m+3k+1 points et k m triangles désignés.
+Ce contre-test conserve l'information de la fibre
+gelée seule; il ne conserve pas les κn² couples de
+la première partie lorsque b reste variable.
+
+Le script anchored-fibre-14.mjs vérifie exactement
+un témoin rationnel avec six rayons et cinq paquets,
+les bandes, les birapports, le défaut 1001/1000 et
+l'interdit de cinq par comptage de toutes les paires.
+
+3. Relèvement avec une palette de défauts par ancre
+
+Fixer le choix du pivot B et d'un rôle d'ancrage A
+parmi les trois autres rôles. Dans l'ombre A,C,D de
+porteuses désignées, noter g_xy le gain de x vers y
+mesuré depuis leur vrai pivot b, soit y−b=g_xy(x−b).
+Alors g_yx=1/g_xy et, si des hauteurs non nulles
+existent avec h_b=0, la convention est g_xy=h_y/h_x.
+Le défaut dans l'ordre de parcours a→c→d→a est
+
+  L(a,c,d)=g_ac g_cd/g_ad.
+
+Changer le sens de parcours inverse le défaut.
+L'inversion application par application préserve
+la taille des palettes. On fixe le sens écrit
+ci-dessus lors des deux sélections.
+
+Pour tout δ>0 et K entier ≥1, fixer des palettes
+S_a⊂R* de taille au plus K, éventuellement
+différentes pour chaque a. Il existe ε(δ,K)>0 et
+η(δ,K)>0 tels que, pour une famille de ≥δn² lignes,
+si moins de εn³ triangles ont un défaut hors de S_a,
+il existe un relèvement à hauteur unique pour B
+sur au moins ηn² vraies lignes. Le résultat porte
+sur des palettes exactes.
+
+Soit Λ(x)>0 une borne du retrait des triangles
+telle qu'une ombre de ≥xn² porteuses a ≥Λ(x)n³
+triangles. Ceci suit des vrais triangles deux à
+deux disjoints en arêtes; l'ombre a ≤3n sommets.
+Poser α=Λ(δ)/(2K), η=Λ(α)/(2K), et prendre
+ε≤min(Λ(δ),Λ(α))/2. Après retrait des exceptions,
+choisir un a₀ et une même valeur θ∈S_(a₀) avec
+≥αn² triangles (a₀,c,d) de défaut θ. Sur leurs
+vrais côtés CD poser
+
+  h_c=g_(a₀c),    h_d=θg_(a₀d).
+
+Ces valeurs sont univoques et g_cd=h_d/h_c pour
+tous les ≥αn² côtés gardés. Conserver les porteuses
+entières qui les contiennent. Pour chaque telle
+porteuse e, ses vraies marques a,c,d donnent la
+même hauteur candidate en a depuis les deux côtés
+incidents, puisque le vrai triangle a défaut 1 :
+
+  h_a(e)=h_c/g_ac=h_d/g_ad.
+
+Désigner par m(a,t) la multiplicité de cette valeur
+sur les porteuses gardées qui traversent a. Pour un
+triangle (a,c,d) dans l'ombre de ces porteuses, ses
+deux côtés incidents en a proposent des hauteurs
+t_AC,t_AD, et son défaut est t_AD/t_AC. Pour une
+valeur fixée λ, le nombre de tels triangles à a
+est donc borné par
+
+  Σ_t m(a,t) m(a,λt) ≤ n max_t m(a,t).
+
+L'unicité des vraies paires garantit ce comptage.
+Le deuxième retrait des triangles donne au moins
+Λ(α)n³ triangles dans cette ombre. Les exceptions
+par rapport aux mêmes S_a sont un sous-ensemble
+des exceptions initiales, donc il y a ≥Λ(α)n³/2
+triangles admis. Les K valeurs par a donnent
+
+  Σ_a max_t m(a,t) ≥ (Λ(α)/(2K)) n².
+
+Fixer la hauteur modale sur chaque a conserve ce
+nombre de porteuses, donc au moins une proportion
+η des porteuses gardées qui sont au plus n².
+Les modales sont choisies séparément pour chaque a,
+sans leur imposer d'appartenir aux palettes de défauts.
+Donner hauteur zéro à B et
+relifter [P_p:h_p] dans P³, comme dans la preuve
+de l'itération 12. Toutes les hauteurs hors B sont
+non nulles. Les quatre points relevés s'alignent
+par [P_y:h_y]=(1−g_xy)[P_b:0]+g_xy[P_x:h_x] au
+niveau des représentants. La projection centrale
+garde l'interdit de cinq.
+
+La preuve n'exige ni balance (défaut 1), ni même
+choix global des valeurs dominantes. Elle exige
+de la concentration du défaut lors des deux
+applications du retrait. Une palette exacte hors
+εn³ exceptions fournit la persistance nécessaire.
+Le fait qu'une seule valeur apparaisse sur une
+famille désignée de triangles ne garantit pas
+cette persistance dans l'ombre restreinte.
+
+4. Premier corollaire de variation des défauts
+
+Pour tout δ>0 et K entier ≥1, il existe γ>0 tel
+que pour n assez grand et ≥δn² vraies porteuses,
+au moins trois des quatre choix de pivot ont la
+propriété suivante. Pour tout choix d'un rôle
+résiduel d'ancrage et toute famille de palettes
+S_a de taille ≤K, au moins γn³ défauts (comptés
+avec multiplicités de triangles) sont hors S_a.
+
+Sinon deux choix distincts auraient des palettes
+couvrant tous sauf γn³ de leurs triangles, avec
+éventuellement des rôles d'ancrage différents.
+Prendre γ≤min(ε(δ,K),ε(η(δ,K),K)). Appliquer la
+partie précédente au premier, et garder au moins
+η(δ,K)n² porteuses avec sa calibration. Les
+exceptions au second restent au plus γn³ dans
+l'ombre restreinte. L'appliquer au second conserve
+une densité positive de porteuses compatibles
+avec les deux calibrations, ce qu'exclut le
+théorème du double relèvement de l'itération 13
+(double-lift-13.txt). Ce corollaire dépend de ce
+théorème, contrairement au lemme à une palette.
+
+C'est une contrainte au seuil fixe. Elle subsiste
+pour tout K fixé, même si l'on autorise K valeurs
+différentes depuis chaque ancre. Pour K=1 elle
+renforce la variation des défauts, car la valeur
+dominante par ancre peut être quelconque et
+n'a pas à être 1. Elle ne produit pas encore de
+courbe dans la branche de forte variation ni
+ne déduit la réutilisation du quatrième point
+dans le tableau de la première partie.
+
+5. Exclusion du relèvement simple et les quatre pivots
+
+Le coordinateur propose d'exclure le relèvement simple
+avec une famille d'homothéties tirée des triangles.
+Voici l'audit de la géométrie et des densités. Soient
+Q,C,T les trois rôles finis dans la carte affine du
+relèvement, et B les directions à l'infini. Les vrais
+triangles sont arête-disjoints dans l'ombre sur Q,C,T.
+Le retrait fournit Ω_δ(n³) triangles. Tout triangle
+collinéaire est vrai, par unicité de la porteuse d'une
+paire, et il y en a O(n²). Garder les autres.
+
+Pour un triangle q,c,t, noter b₁,b₂,b₃ les directions
+de qc, qt, ct. Elles sont distinctes et appartiennent
+à la ligne à l'infini du plan du triangle. Fixer b₁
+en gardant Ω_δ(n²) triangles. Une fois q et b₁ fixés,
+la vraie marque c est unique : la droite q+R u est
+fixée et elle porte une seule marque C. Écrire ainsi
+c=q+s(q)u, où u est un représentant non nul de b₁
+et s(q)≠0. De même, q,b₂ fixent t. Pour chaque b₂,
+la ligne b₁b₂ à l'infini contient au plus quatre
+directions de B et donc au plus deux choix pour b₃.
+Choisir le b₃ modal pour chaque b₂ garde au moins
+la moitié des triangles.
+
+Fixer maintenant b₂ et son b₃ modal. Soit w₂ un
+représentant de b₂ et w₃ un représentant de b₃.
+Dans le plan vectoriel engendré par u,w₂, la droite
+R w₂ et la droite u+R w₃ ont une intersection unique
+v(b₂). Elle est non nulle car u et w₃ sont indépendants.
+L'incidence provenant du triangle s'écrit t=q+s(q)v(b₂).
+Les v(b₂) sont distincts, leurs directions étant les
+b₂ eux-mêmes. Une droite affine de l'ensemble V de ces
+vecteurs porte au plus quatre points : si elle passe
+par zéro les directions se répètent, et sinon elles
+sont distinctes et collinéaires sur la section à
+l'infini. Ainsi V∪T a au plus huit points par droite.
+
+Les Ω_δ(n²) triangles restants donnent des paires
+(q,v) distinctes, chacune avec H_q(v)∈T pour
+H_q(v)=q+s(q)v. Il y a Ω_δ(n) choix de q avec
+Ω_δ(n) incidences. Les H_q ont des pentes non nulles.
+Leurs graphes vectoriels ont au plus quatre membres
+concourants : si H_q(v₀)=t₀ alors q=t₀−s(q)v₀, ce qui
+place les q sur une même droite (ou q=t₀ si v₀=0).
+
+Projeter par une forme linéaire générique f injective
+sur (V∪T)+(V∪T) et sur les q. Les graphes scalaires
+restent distincts, sans trois concourants nouvellement
+créés. En effet, une paire de pentes distinctes fixe
+son intersection vectorielle (v₀,t₀); seuls des défauts
+non nuls H_q(v₀)−t₀ pourraient produire une nouvelle
+concurrence si f les annulait. Les pentes égales
+gardent des ordonnées à l'origine distinctes. Il
+suffit d'éviter une liste finie d'hyperplans propres.
+
+Le théorème 2.3 de PRRW s'applique à la grille
+f(V∪T)×f(V∪T), de côté entre Ω_δ(n) et 2n, et aux
+Ω_δ(n) graphes de richesse Ω_δ(n). L'alternative de
+concurrence donnerait Ω_δ(n) graphes concourants,
+impossible. L'autre force l'énergie additive
+E₊(f(V∪T))=Ω_δ(n³). L'injectivité sur les sommes
+transfère cette énergie à V∪T. Le lemme énergétique
+pour un cap de huit par droite (itérations 7 et 13)
+écarte ce seuil : Balog–Szemerédi–Gowers extrait un
+sous-ensemble Y de taille Ω_δ(n) et de doublement
+borné K. Sanders place dans 2Y−2Y une progression
+propre de rang borné et de taille Ω_K(|Y|). Par
+Plünnecke, |Y−(2Y−2Y)|≤K⁵|Y|; donc une translatée
+de cette progression contient une fraction Ω_K(1)
+de ses éléments dans Y. Le plafond de huit sur
+chaque fibre d'un côté de la progression borne chaque
+longueur de côté, puis borne |Y| en fonction de K.
+Cela contredit |Y|=Ω_δ(n). L'argument exclut donc
+tout relèvement simple à densité fixe.
+
+La partie 3 appliquée une seule fois donne la
+version renforcée de la partie 4. Pour tout δ>0
+et tout K fixé, il existe γ(δ,K)>0 tel qu'à partir
+de δn² quatre-porteuses, CHACUN des quatre choix
+de pivot et chacun de ses trois rôles d'ancrage
+laissent ≥γ n³ triangles hors de toute palette
+exacte de taille K par ancre. On peut prendre
+γ=ε(δ,K); le seuil en n dépend de η(δ,K).
+Le problème ouvert est de convertir la variation
+ainsi forcée en extraction ou en contradiction.
+
+Sources primaires
+https://arxiv.org/abs/1006.1300 (Fox).
+https://arxiv.org/abs/1911.03401 (PRRW, théorème 2.3).
+https://arxiv.org/abs/1011.0107 (Sanders).
+https://doi.org/10.1007/s00039-001-0332-9 (Gowers).
